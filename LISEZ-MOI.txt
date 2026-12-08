@@ -1,0 +1,23 @@
+TEAMPO - application mobile salarié (démo)
+==========================================
+
+Code de connexion : 0000
+
+Installer l'appli sur un téléphone
+1. Mettez ce dossier en ligne sur un hébergement web en HTTPS
+   (par exemple Netlify, GitHub Pages ou Vercel : on y dépose le dossier tel quel).
+2. Ouvrez l'adresse obtenue sur le téléphone.
+   - iPhone : dans Safari, bouton Partager puis « Sur l'écran d'accueil ».
+   - Android : dans Chrome, menu ⋮ puis « Installer l'application »
+     (ou « Ajouter à l'écran d'accueil »).
+3. L'icône TEAMPO apparaît sur l'écran d'accueil. Elle ouvre l'appli en plein écran,
+   sans barre de navigateur. Après la première ouverture, l'appli fonctionne même hors connexion.
+
+Contenu du dossier
+- index.html : l'application
+- manifest.webmanifest : nom, couleurs et icônes de l'appli
+- sw.js : fonctionnement hors connexion
+- icons/ : icônes (écran d'accueil iPhone et Android)
+- fonts/ : polices intégrées
+
+Les données affichées (Léa Martin, heures, congés, paie) sont fictives.
