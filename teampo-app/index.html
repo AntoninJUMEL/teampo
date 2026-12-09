@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TEAMPO</title>
+<meta name="claude:search" content="Application mobile de démonstration pour les salariés d'une entreprise de pointage par badge : on se connecte avec un code à quatre chiffres, puis on consulte ses heures, son planning, ses congés, ses fiches de paie, sa pause en cours et son badge. Interface de téléphone plein écran, bleu marine et corail, avec une barre d'onglets en bas, à installer sur l'écran d'accueil comme une appli.">
+<meta name="description" content="Vos heures, vos congés et votre paie, dans la poche.">
+<meta name="theme-color" content="#1C1D4F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="TEAMPO">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style>
+@font-face{font-family:'Nunito';font-weight:500;font-style:normal;font-display:swap;src:url('fonts/nunito-500.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-weight:600;font-style:normal;font-display:swap;src:url('fonts/nunito-600.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-weight:700;font-style:normal;font-display:swap;src:url('fonts/nunito-700.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-weight:800;font-style:normal;font-display:swap;src:url('fonts/nunito-800.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-weight:900;font-style:normal;font-display:swap;src:url('fonts/nunito-900.woff2') format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:900;font-style:normal;font-display:swap;src:url('fonts/montserrat-900.woff2') format('woff2')}
+a{color:inherit;text-decoration:none}
+#stage[data-scr="AppConnexion"] .ap-card{background:#fff;border:1px solid #E7E8F4;border-radius:22px;padding:16px;box-sizing:border-box}
+#stage[data-scr="AppConnexion"] .ap-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:800;padding-top:9px;min-height:44px}
+#stage[data-scr="AppConnexion"] .ap-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #EEEFF8}
+#stage[data-scr="AppConnexion"] .ap-btn{border:0;cursor:pointer;font:900 16px Nunito,sans-serif;border-radius:16px;min-height:50px;padding:0 18px}
+#stage[data-scr="AppConnexion"] .ap-pill{cursor:pointer;font:800 14px Nunito,sans-serif;border-radius:999px;padding:8px 14px;min-height:44px}
+#stage[data-scr="AppConnexion"] .ap-lbl{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#5B5C80}
+#stage[data-scr="AppConnexion"] .ap-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+#stage[data-scr="AppConnexion"] .ap-scroll::-webkit-scrollbar{display:none}
+#stage[data-scr="AppAccueil"] .ap-card{background:#fff;border:1px solid #E7E8F4;border-radius:22px;padding:16px;box-sizing:border-box}
+#stage[data-scr="AppAccueil"] .ap-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:800;padding-top:9px;min-height:44px}
+#stage[data-scr="AppAccueil"] .ap-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #EEEFF8}
+#stage[data-scr="AppAccueil"] .ap-btn{border:0;cursor:pointer;font:900 16px Nunito,sans-serif;border-radius:16px;min-height:50px;padding:0 18px}
+#stage[data-scr="AppAccueil"] .ap-pill{cursor:pointer;font:800 14px Nunito,sans-serif;border-radius:999px;padding:8px 14px;min-height:44px}
+#stage[data-scr="AppAccueil"] .ap-lbl{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#5B5C80}
+#stage[data-scr="AppAccueil"] .ap-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+#stage[data-scr="AppAccueil"] .ap-scroll::-webkit-scrollbar{display:none}
+#stage[data-scr="AppHeures"] .ap-card{background:#fff;border:1px solid #E7E8F4;border-radius:22px;padding:16px;box-sizing:border-box}
+#stage[data-scr="AppHeures"] .ap-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:800;padding-top:9px;min-height:44px}
+#stage[data-scr="AppHeures"] .ap-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #EEEFF8}
+#stage[data-scr="AppHeures"] .ap-btn{border:0;cursor:pointer;font:900 16px Nunito,sans-serif;border-radius:16px;min-height:50px;padding:0 18px}
+#stage[data-scr="AppHeures"] .ap-pill{cursor:pointer;font:800 14px Nunito,sans-serif;border-radius:999px;padding:8px 14px;min-height:44px}
+#stage[data-scr="AppHeures"] .ap-lbl{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#5B5C80}
+#stage[data-scr="AppHeures"] .ap-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+#stage[data-scr="AppHeures"] .ap-scroll::-webkit-scrollbar{display:none}
+#stage[data-scr="AppPlanning"] .ap-card{background:#fff;border:1px solid #E7E8F4;border-radius:22px;padding:16px;box-sizing:border-box}
+#stage[data-scr="AppPlanning"] .ap-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:800;padding-top:9px;min-height:44px}
+#stage[data-scr="AppPlanning"] .ap-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #EEEFF8}
+#stage[data-scr="AppPlanning"] .ap-btn{border:0;cursor:pointer;font:900 16px Nunito,sans-serif;border-radius:16px;min-height:50px;padding:0 18px}
+#stage[data-scr="AppPlanning"] .ap-pill{cursor:pointer;font:800 14px Nunito,sans-serif;border-radius:999px;padding:8px 14px;min-height:44px}
+#stage[data-scr="AppPlanning"] .ap-lbl{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#5B5C80}
+#stage[data-scr="AppPlanning"] .ap-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+#stage[data-scr="AppPlanning"] .ap-scroll::-webkit-scrollbar{display:none}
+#stage[data-scr="AppConges"] .ap-card{background:#fff;border:1px solid #E7E8F4;border-radius:22px;padding:16px;box-sizing:border-box}
+#stage[data-scr="AppConges"] .ap-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:800;padding-top:9px;min-height:44px}
+#stage[data-scr="AppConges"] .ap-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #EEEFF8}
+#stage[data-scr="AppConges"] .ap-btn{border:0;cursor:pointer;font:900 16px Nunito,sans-serif;border-radius:16px;min-height:50px;padding:0 18px}
+#stage[data-scr="AppConges"] .ap-pill{cursor:pointer;font:800 14px Nunito,sans-serif;border-radius:999px;padding:8px 14px;min-height:44px}
+#stage[data-scr="AppConges"] .ap-lbl{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#5B5C80}
+#stage[data-scr="AppConges"] .ap-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+#stage[data-scr="AppConges"] .ap-scroll::-webkit-scrollbar{display:none}
+#stage[data-scr="AppPaie"] .ap-card{background:#fff;border:1px solid #E7E8F4;border-radius:22px;padding:16px;box-sizing:border-box}
+#stage[data-scr="AppPaie"] .ap-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:800;padding-top:9px;min-height:44px}
+#stage[data-scr="AppPaie"] .ap-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #EEEFF8}
+#stage[data-scr="AppPaie"] .ap-btn{border:0;cursor:pointer;font:900 16px Nunito,sans-serif;border-radius:16px;min-height:50px;padding:0 18px}
+#stage[data-scr="AppPaie"] .ap-pill{cursor:pointer;font:800 14px Nunito,sans-serif;border-radius:999px;padding:8px 14px;min-height:44px}
+#stage[data-scr="AppPaie"] .ap-lbl{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#5B5C80}
+#stage[data-scr="AppPaie"] .ap-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+#stage[data-scr="AppPaie"] .ap-scroll::-webkit-scrollbar{display:none}
+#stage[data-scr="AppPause"] .ap-card{background:#fff;border:1px solid #E7E8F4;border-radius:22px;padding:16px;box-sizing:border-box}
+#stage[data-scr="AppPause"] .ap-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:800;padding-top:9px;min-height:44px}
+#stage[data-scr="AppPause"] .ap-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #EEEFF8}
+#stage[data-scr="AppPause"] .ap-btn{border:0;cursor:pointer;font:900 16px Nunito,sans-serif;border-radius:16px;min-height:50px;padding:0 18px}
+#stage[data-scr="AppPause"] .ap-pill{cursor:pointer;font:800 14px Nunito,sans-serif;border-radius:999px;padding:8px 14px;min-height:44px}
+#stage[data-scr="AppPause"] .ap-lbl{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#5B5C80}
+#stage[data-scr="AppPause"] .ap-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+#stage[data-scr="AppPause"] .ap-scroll::-webkit-scrollbar{display:none}
+#stage[data-scr="AppPlus"] .ap-card{background:#fff;border:1px solid #E7E8F4;border-radius:22px;padding:16px;box-sizing:border-box}
+#stage[data-scr="AppPlus"] .ap-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:800;padding-top:9px;min-height:44px}
+#stage[data-scr="AppPlus"] .ap-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #EEEFF8}
+#stage[data-scr="AppPlus"] .ap-btn{border:0;cursor:pointer;font:900 16px Nunito,sans-serif;border-radius:16px;min-height:50px;padding:0 18px}
+#stage[data-scr="AppPlus"] .ap-pill{cursor:pointer;font:800 14px Nunito,sans-serif;border-radius:999px;padding:8px 14px;min-height:44px}
+#stage[data-scr="AppPlus"] .ap-lbl{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#5B5C80}
+#stage[data-scr="AppPlus"] .ap-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+#stage[data-scr="AppPlus"] .ap-scroll::-webkit-scrollbar{display:none}
+#stage[data-scr="AppMessages"] .ap-card{background:#fff;border:1px solid #E7E8F4;border-radius:22px;padding:16px;box-sizing:border-box}
+#stage[data-scr="AppMessages"] .ap-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:800;padding-top:9px;min-height:44px}
+#stage[data-scr="AppMessages"] .ap-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #EEEFF8}
+#stage[data-scr="AppMessages"] .ap-btn{border:0;cursor:pointer;font:900 16px Nunito,sans-serif;border-radius:16px;min-height:50px;padding:0 18px}
+#stage[data-scr="AppMessages"] .ap-pill{cursor:pointer;font:800 14px Nunito,sans-serif;border-radius:999px;padding:8px 14px;min-height:44px}
+#stage[data-scr="AppMessages"] .ap-lbl{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#5B5C80}
+#stage[data-scr="AppMessages"] .ap-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+#stage[data-scr="AppMessages"] .ap-scroll::-webkit-scrollbar{display:none}
+#stage[data-scr="AppBadge"] .ap-card{background:#fff;border:1px solid #E7E8F4;border-radius:22px;padding:16px;box-sizing:border-box}
+#stage[data-scr="AppBadge"] .ap-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:800;padding-top:9px;min-height:44px}
+#stage[data-scr="AppBadge"] .ap-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #EEEFF8}
+#stage[data-scr="AppBadge"] .ap-btn{border:0;cursor:pointer;font:900 16px Nunito,sans-serif;border-radius:16px;min-height:50px;padding:0 18px}
+#stage[data-scr="AppBadge"] .ap-pill{cursor:pointer;font:800 14px Nunito,sans-serif;border-radius:999px;padding:8px 14px;min-height:44px}
+#stage[data-scr="AppBadge"] .ap-lbl{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#5B5C80}
+#stage[data-scr="AppBadge"] .ap-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+#stage[data-scr="AppBadge"] .ap-scroll::-webkit-scrollbar{display:none}
+#stage[data-scr="AppCorrection"] .ap-card{background:#fff;border:1px solid #E7E8F4;border-radius:22px;padding:16px;box-sizing:border-box}
+#stage[data-scr="AppCorrection"] .ap-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:800;padding-top:9px;min-height:44px}
+#stage[data-scr="AppCorrection"] .ap-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #EEEFF8}
+#stage[data-scr="AppCorrection"] .ap-btn{border:0;cursor:pointer;font:900 16px Nunito,sans-serif;border-radius:16px;min-height:50px;padding:0 18px}
+#stage[data-scr="AppCorrection"] .ap-pill{cursor:pointer;font:800 14px Nunito,sans-serif;border-radius:999px;padding:8px 14px;min-height:44px}
+#stage[data-scr="AppCorrection"] .ap-lbl{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#5B5C80}
+#stage[data-scr="AppCorrection"] .ap-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+#stage[data-scr="AppCorrection"] .ap-scroll::-webkit-scrollbar{display:none}
+*{-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#1C1D4F;overscroll-behavior:none}
+body{font-family:Nunito,system-ui,-apple-system,sans-serif;color:#1C1D4F;-webkit-text-size-adjust:100%;touch-action:manipulation;-webkit-user-select:none;user-select:none;overflow:hidden}
+textarea,input{-webkit-user-select:text;user-select:text;font-size:16px!important}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+#stage{position:fixed;inset:0;overflow:hidden;background:#F3F3FB}
+#stage>div{height:100%}
+#splash{position:fixed;inset:0;z-index:50;background:#1C1D4F;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease}
+#splash.out{opacity:0;pointer-events:none}
+@media (min-width:640px) and (min-height:760px){
+ body{background:#E7E8F4;display:grid;place-items:center}
+ #stage{position:relative;inset:auto;width:390px;height:844px;border-radius:48px;box-shadow:0 0 0 12px #0E0F24,0 40px 80px rgba(28,29,79,.35)}
+ #splash{position:absolute}
+ #wrap{position:relative;border-radius:48px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<div id="stage" data-scr="AppConnexion" aria-live="polite"></div>
+<div id="splash" aria-hidden="true"><div style="display:flex;flex-direction:column;align-items:center;gap:14px"><svg width="112" height="112" viewBox="10 12 222 222" aria-hidden="true"><path d="M 188.9 62.1 A 90 90 0 1 1 75 42.1" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"></path><polygon points="98,29 84,62 60,22" fill="#FFFFFF"></polygon><line x1="120" y1="120" x2="120" y2="76" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"></line><line x1="120" y1="120" x2="152" y2="138" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"></line><circle cx="120" cy="120" r="9" fill="#FFFFFF"></circle></svg><div style="font:900 50px/1 Montserrat,Nunito,sans-serif;letter-spacing:-1px;color:#fff">TEAM<span style="color:#A9ABC9">PO</span><span style="display:block;width:44%;height:6px;border-radius:4px;background:#A9ABC9;margin-top:10px"></span></div></div></div>
+</div>
+<template id="tpl-AppConnexion">
+<div style="width:100%;height:100%;box-sizing:border-box;background:#1C1D4F;color:#fff;font-family:Nunito,system-ui,sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden">
+<div aria-hidden="true" style="height:max(env(safe-area-inset-top),14px);flex:none"></div>
+<main style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 28px calc(28px + env(safe-area-inset-bottom));text-align:center">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:14px"><svg width="88" height="88" viewBox="10 12 222 222" aria-hidden="true"><path d="M 188.9 62.1 A 90 90 0 1 1 75 42.1" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"></path><polygon points="98,29 84,62 60,22" fill="#FFFFFF"></polygon><line x1="120" y1="120" x2="120" y2="76" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"></line><line x1="120" y1="120" x2="152" y2="138" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"></line><circle cx="120" cy="120" r="9" fill="#FFFFFF"></circle></svg><div style="font:900 40px/1 Montserrat,Nunito,sans-serif;letter-spacing:-1px;color:#fff">TEAM<span style="color:#A9ABC9">PO</span><span style="display:block;width:44%;height:5px;border-radius:4px;background:#A9ABC9;margin-top:8px"></span></div></div>
+  <h1 style="margin:26px 0 6px;font-size:23px;font-weight:900;line-height:1.25">Vos heures, vos congés,<br>votre paie. Dans la poche.</h1>
+  <p role="status" style="margin:0;min-height:22px;font-size:15px;font-weight:700;color:{{ hintColor }}">{{ hint }}</p>
+  <div style="display:flex;gap:18px;margin:20px 0 24px;transform:translateX({{ shake }})" aria-label="Code à 4 chiffres">
+    <sc-for list="{{ dots }}" as="d"><span style="width:16px;height:16px;border-radius:50%;border:2px solid {{ d.bd }};background:{{ d.bg }}"></span></sc-for>
+  </div>
+  <sc-if value="{{ notReady }}">
+    <div style="display:grid;grid-template-columns:repeat(3,74px);gap:14px 24px;justify-content:center">
+      <sc-for list="{{ keys }}" as="k">
+        <button type="button" onClick="{{ k.press }}" aria-label="{{ k.aria }}" style="width:74px;height:74px;border-radius:50%;border:0;cursor:pointer;background:{{ k.bg }};color:#fff;font:800 29px Nunito,sans-serif;visibility:{{ k.vis }}">{{ k.label }}</button>
+      </sc-for>
+    </div>
+    <p style="margin:22px 0 0;font-size:14px;font-weight:600;color:#A9ABC9">Code oublié ? Demandez-le à votre manager.</p>
+  </sc-if>
+  <sc-if value="{{ ready }}">
+    <div style="width:92px;height:92px;border-radius:50%;background:#2EC98A;display:flex;align-items:center;justify-content:center"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#1C1D4F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
+    <p style="margin:16px 0 0;font-size:21px;font-weight:900">Bonjour Léa !</p>
+    <a href="AppAccueil.dc.html" style="margin-top:28px;align-self:stretch;background:#FF6B5A;color:#1C1D4F;border-radius:18px;padding:17px;font-size:17px;font-weight:900">Entrer dans mon espace</a>
+  </sc-if>
+</main>
+</div>
+</template>
+<template id="tpl-AppAccueil">
+<div style="width:100%;height:100%;box-sizing:border-box;background:#F3F3FB;color:#1C1D4F;font-family:Nunito,system-ui,sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden"><div aria-hidden="true" style="height:max(env(safe-area-inset-top),14px);flex:none"></div>
+<div class="ap-scroll" style="padding:4px 18px 20px">
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:4px 2px 14px">
+    <div><div style="font-size:14px;font-weight:700;color:#5B5C80">Mardi 8 décembre</div><h1 style="margin:0;font-size:30px;font-weight:900;line-height:1.1">Bonjour Léa</h1></div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a href="AppMessages.dc.html" aria-label="Messages, 2 non lus" style="position:relative;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid #E7E8F4;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span style="position:absolute;top:6px;right:7px;width:10px;height:10px;border-radius:50%;background:#FF6B5A;border:2px solid #fff"></span></a>
+      <a href="AppBadge.dc.html" aria-label="Mon badge" style="width:44px;height:44px;border-radius:50%;background:#FF6B5A;color:#1C1D4F;display:flex;align-items:center;justify-content:center;font-weight:900">LM</a>
+    </div>
+  </header>
+  <section style="background:#384AFF;color:#fff;border-radius:26px;padding:18px;box-shadow:0 16px 32px rgba(56,74,255,.28)">
+    <div style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#EEF0FF"><span style="width:9px;height:9px;border-radius:50%;background:#2EC98A"></span>En poste · arrivée 08:57</div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:6px">
+      <div><div style="font-size:42px;font-weight:900;line-height:1">3 h 43</div><div style="font-size:14px;font-weight:700;color:#EEF0FF;margin-top:4px">sur 7 h 00 prévues aujourd'hui</div></div>
+      <a href="AppPause.dc.html" style="display:flex;align-items:center;gap:8px;background:#FF6B5A;color:#1C1D4F;border-radius:14px;padding:12px 14px;font-size:15px;font-weight:900"><svg width="18" height="18" viewBox="0 0 24 24" fill="#1C1D4F" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"></rect><rect x="14" y="5" width="4" height="14" rx="1.5"></rect></svg>Pause</a>
+    </div>
+    <div style="height:8px;border-radius:4px;background:rgba(255,255,255,.22);margin-top:14px"><div style="width:53%;height:8px;border-radius:4px;background:#fff"></div></div>
+    <div style="font-size:13px;font-weight:700;color:#EEF0FF;margin-top:10px">Détectée automatiquement à l'entrée du personnel</div>
+  </section>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px">
+    <a href="AppHeures.dc.html" class="ap-card" style="display:flex;flex-direction:column;gap:4px">
+      <span class="ap-lbl">Semaine</span><span style="font-size:24px;font-weight:900">10 h 48</span><span style="font-size:13px;font-weight:700;color:#5B5C80">sur 35 h</span>
+      <div style="display:flex;gap:5px;align-items:flex-end;height:30px;margin-top:6px">
+        <sc-for list="{{ week }}" as="d"><div style="flex:1;height:30px;background:#ECEDF8;border-radius:5px;display:flex;align-items:flex-end;overflow:hidden"><div style="width:100%;border-radius:5px;height:{{ d.h }};background:{{ d.c }}"></div></div></sc-for>
+      </div>
+    </a>
+    <a href="AppHeures.dc.html" class="ap-card" style="display:flex;flex-direction:column;gap:4px;background:#1C1D4F;border-color:#1C1D4F;color:#fff">
+      <span class="ap-lbl" style="color:#C9CAEE">Heures sup</span><span style="font-size:24px;font-weight:900">+2 h 15</span><span style="font-size:13px;font-weight:700;color:#C9CAEE">décembre · majorées 25 %</span>
+      <span style="margin-top:auto;font-size:12px;font-weight:800;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 10px;align-self:flex-start">Payées en décembre</span>
+    </a>
+  </div>
+  <a href="AppPlanning.dc.html" class="ap-card" style="display:flex;align-items:center;gap:12px;margin-top:12px">
+    <span style="flex:none;width:42px;height:42px;border-radius:13px;background:#FFC93C;display:flex;align-items:center;justify-content:center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1C1D4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg></span>
+    <span style="flex:1"><span style="display:block;font-size:13px;font-weight:800;color:#5B5C80">Prochain créneau</span><span style="display:block;font-size:16px;font-weight:900">Demain · 09:00 – 17:00</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A8CAD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+  </a>
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px">
+<a href="AppConges.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12px;font-weight:800;line-height:1.2"><span style="width:56px;height:56px;border-radius:18px;background:#FFE4E0;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1C1D4F" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></span>Poser un congé</a>
+<a href="AppPaie.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12px;font-weight:800;line-height:1.2"><span style="width:56px;height:56px;border-radius:18px;background:#E3E6FF;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1C1D4F" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path></svg></span>Fiche de paie</a>
+<a href="AppCorrection.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12px;font-weight:800;line-height:1.2"><span style="width:56px;height:56px;border-radius:18px;background:#FFF3D0;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1C1D4F" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg></span>Corriger</a>
+<a href="AppBadge.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12px;font-weight:800;line-height:1.2"><span style="width:56px;height:56px;border-radius:18px;background:#DDF7EC;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1C1D4F" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span>Mon badge</a>
+  </div>
+  <section class="ap-card" style="margin-top:16px;padding:14px 16px 6px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><span class="ap-lbl">Notifications</span><button type="button" onClick="{{ readAll }}" style="border:0;background:transparent;color:#2B3BD9;font:800 13px Nunito,sans-serif;cursor:pointer;min-height:44px">{{ readLabel }}</button></div>
+<a href="AppConges.dc.html" class="ap-row"><span style="flex:none;width:36px;height:36px;border-radius:11px;background:#BFEFD9;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B6B47" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex:1;font-size:14px;font-weight:{{ nfw }};line-height:1.3">Congé du 28 au 31 décembre accepté par Marc D.</span><span style="flex:none;width:8px;height:8px;border-radius:50%;background:{{ ndot }}"></span></a>
+<a href="AppPaie.dc.html" class="ap-row"><span style="flex:none;width:36px;height:36px;border-radius:11px;background:#D9DCFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1C1D4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path></svg></span><span style="flex:1;font-size:14px;font-weight:{{ nfw }};line-height:1.3">Votre fiche de paie de novembre est disponible</span><span style="flex:none;width:8px;height:8px;border-radius:50%;background:{{ ndot }}"></span></a>
+<a href="AppPlanning.dc.html" class="ap-row"><span style="flex:none;width:36px;height:36px;border-radius:11px;background:#FFE7A6;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1C1D4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"></path></svg></span><span style="flex:1;font-size:14px;font-weight:{{ nfw }};line-height:1.3">Karim vous propose un échange de créneau</span><span style="flex:none;width:8px;height:8px;border-radius:50%;background:{{ ndot }}"></span></a>
+  </section>
+</div><nav aria-label="Navigation principale" style="flex:none;height:calc(62px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E7E8F4;display:flex;padding:0 6px env(safe-area-inset-bottom);box-sizing:border-box;position:relative"><a class="ap-tab" href="AppAccueil.dc.html" aria-current="page" style="color:#384AFF"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span>Accueil</span></a><a class="ap-tab" href="AppHeures.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Heures</span></a><a class="ap-tab" href="AppPlanning.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg><span>Planning</span></a><a class="ap-tab" href="AppConges.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>Congés</span></a><a class="ap-tab" href="AppPlus.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg><span>Plus</span></a></nav>
+</div>
+</template>
+<template id="tpl-AppHeures">
+<div style="width:100%;height:100%;box-sizing:border-box;background:#F3F3FB;color:#1C1D4F;font-family:Nunito,system-ui,sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden"><div aria-hidden="true" style="height:max(env(safe-area-inset-top),14px);flex:none"></div>
+<div class="ap-scroll" style="padding:4px 18px 20px">
+  <header style="padding:4px 2px 12px"><h1 style="margin:0;font-size:30px;font-weight:900">Mes heures</h1><p style="margin:2px 0 0;font-size:14px;color:#5B5C80;font-weight:600">Contrat 35 h · mis à jour en temps réel</p></header>
+  <div role="group" aria-label="Période" style="display:flex;background:#fff;border:1px solid #E7E8F4;border-radius:14px;padding:4px">
+    <sc-for list="{{ segs }}" as="g"><button type="button" onClick="{{ g.pick }}" aria-pressed="{{ g.on }}" style="flex:1;border:0;cursor:pointer;border-radius:10px;min-height:40px;font:800 15px Nunito,sans-serif;background:{{ g.bg }};color:{{ g.fg }}">{{ g.label }}</button></sc-for>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px">
+    <div class="ap-card" style="padding:14px"><div style="font-size:13px;font-weight:800;color:#5B5C80">{{ k1l }}</div><div style="font-size:24px;font-weight:900">{{ k1 }}</div><div style="font-size:12px;font-weight:700;color:#5B5C80">{{ k1s }}</div></div>
+    <div class="ap-card" style="padding:14px;background:#384AFF;border-color:#384AFF;color:#fff"><div style="font-size:13px;font-weight:800;color:#EEF0FF">Heures sup</div><div style="font-size:24px;font-weight:900">+2 h 15</div><div style="font-size:12px;font-weight:700;color:#EEF0FF">décembre · 25 %</div></div>
+  </div>
+  <sc-if value="{{ isSemaine }}">
+    <section class="ap-card" style="margin-top:12px">
+      <div style="font-size:16px;font-weight:900">Semaine 50 · 7–13 déc.</div>
+      <div style="display:flex;gap:8px;align-items:flex-end;height:170px;margin-top:12px;position:relative">
+        <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:calc(22px + 120px * .78);border-top:2px dashed #FF6B5A"></div>
+        <sc-for list="{{ week }}" as="d">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+            <span style="font-size:11px;font-weight:900;white-space:nowrap">{{ d.v }}</span>
+            <div style="width:100%;height:120px;display:flex;align-items:flex-end"><div style="width:100%;border-radius:9px;height:{{ d.h }};background:{{ d.c }}"></div></div>
+            <span style="font-size:12px;font-weight:800;color:#5B5C80">{{ d.l }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="font-size:12px;font-weight:700;color:#5B5C80;margin-top:8px">Pointillé : 7 h prévues par jour</div>
+    </section>
+  </sc-if>
+  <sc-if value="{{ isJour }}">
+    <section class="ap-card" style="margin-top:12px;padding:14px 16px 4px">
+      <div style="font-size:16px;font-weight:900;margin-bottom:4px">Aujourd'hui · mardi 8</div>
+      <sc-for list="{{ events }}" as="e">
+        <div class="ap-row"><span style="flex:none;width:12px;height:12px;border-radius:50%;background:{{ e.c }}"></span><span style="flex:1"><span style="display:block;font-size:15px;font-weight:800">{{ e.t }}</span><span style="display:block;font-size:12px;font-weight:700;color:#5B5C80">{{ e.s }}</span></span><span style="font-size:16px;font-weight:900">{{ e.h }}</span></div>
+      </sc-for>
+    </section>
+  </sc-if>
+  <sc-if value="{{ isMois }}">
+    <section class="ap-card" style="margin-top:12px;padding:14px 16px 4px">
+      <div style="font-size:16px;font-weight:900;margin-bottom:4px">Décembre 2026</div>
+      <sc-for list="{{ month }}" as="m">
+        <div class="ap-row" style="flex-wrap:wrap;gap:6px 12px"><span style="flex:1;font-size:14px;font-weight:800">{{ m.w }}</span><span style="font-size:15px;font-weight:900">{{ m.v }}</span>
+          <div style="flex-basis:100%;height:8px;border-radius:4px;background:#ECEDF8"><div style="height:8px;border-radius:4px;width:{{ m.pct }};background:{{ m.c }}"></div></div></div>
+      </sc-for>
+    </section>
+  </sc-if>
+  <div style="display:grid;gap:10px;margin-top:14px">
+    <a href="AppCorrection.dc.html" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:1.5px solid #E1E2F2;border-radius:16px;min-height:50px;font-size:15px;font-weight:800"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B5A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>Signaler une erreur de pointage</a>
+    <button type="button" class="ap-btn" onClick="{{ exportPdf }}" style="background:{{ exBg }};color:#fff">{{ exLabel }}</button>
+  </div>
+</div><nav aria-label="Navigation principale" style="flex:none;height:calc(62px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E7E8F4;display:flex;padding:0 6px env(safe-area-inset-bottom);box-sizing:border-box;position:relative"><a class="ap-tab" href="AppAccueil.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span>Accueil</span></a><a class="ap-tab" href="AppHeures.dc.html" aria-current="page" style="color:#384AFF"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Heures</span></a><a class="ap-tab" href="AppPlanning.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg><span>Planning</span></a><a class="ap-tab" href="AppConges.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>Congés</span></a><a class="ap-tab" href="AppPlus.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg><span>Plus</span></a></nav>
+</div>
+</template>
+<template id="tpl-AppPlanning">
+<div style="width:100%;height:100%;box-sizing:border-box;background:#F3F3FB;color:#1C1D4F;font-family:Nunito,system-ui,sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden"><div aria-hidden="true" style="height:max(env(safe-area-inset-top),14px);flex:none"></div>
+<div class="ap-scroll" style="padding:4px 18px 20px">
+  <header style="display:flex;align-items:flex-end;justify-content:space-between;padding:4px 2px 12px"><div><h1 style="margin:0;font-size:30px;font-weight:900">Planning</h1><p style="margin:2px 0 0;font-size:14px;color:#5B5C80;font-weight:600">Semaine 50 · 7–13 décembre</p></div></header>
+  <div role="group" aria-label="Jour" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px">
+    <sc-for list="{{ days }}" as="d">
+      <button type="button" onClick="{{ d.pick }}" aria-pressed="{{ d.on }}" style="border:0;cursor:pointer;border-radius:14px;padding:8px 0 10px;background:{{ d.bg }};color:{{ d.fg }};font-family:Nunito,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:62px">
+        <span style="font-size:11px;font-weight:800;opacity:.8">{{ d.day }}</span><span style="font-size:19px;font-weight:900">{{ d.num }}</span><span style="width:6px;height:6px;border-radius:50%;background:{{ d.dot }}"></span>
+      </button>
+    </sc-for>
+  </div>
+  <section class="ap-card" style="margin-top:12px;display:flex;gap:14px;align-items:center;border:2px solid {{ cur.bd }}">
+    <span style="flex:none;width:52px;height:52px;border-radius:16px;background:{{ cur.icBg }};display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1C1D4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+    <div style="flex:1"><div style="font-size:13px;font-weight:800;color:#5B5C80">{{ cur.label }}</div><div style="font-size:22px;font-weight:900;line-height:1.15">{{ cur.time }}</div><div style="font-size:13px;font-weight:700;color:#5B5C80">{{ cur.place }}</div></div>
+    <sc-if value="{{ cur.hasTag }}"><span style="align-self:flex-start;font-size:11px;font-weight:900;padding:4px 8px;border-radius:999px;background:{{ cur.tagBg }}">{{ cur.tag }}</span></sc-if>
+  </section>
+  <section class="ap-card" style="margin-top:12px;border:2px solid #FFC93C;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:center;gap:10px"><span style="width:40px;height:40px;border-radius:50%;background:#384AFF;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px">KB</span><div style="flex:1"><div style="font-size:16px;font-weight:900">Karim propose un échange</div><div style="font-size:12px;color:#5B5C80;font-weight:700">Il y a 2 h · validé ensuite par Marc D.</div></div></div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div style="flex:1;background:#F3F3FB;border-radius:12px;padding:8px 10px"><div style="font-size:11px;font-weight:800;color:#5B5C80">Vous donnez</div><div style="font-size:14px;font-weight:900">Ven. 11 · 13–20 h</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1D4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"></path></svg>
+      <div style="flex:1;background:#FFF7DE;border-radius:12px;padding:8px 10px"><div style="font-size:11px;font-weight:800;color:#5B5C80">Vous récupérez</div><div style="font-size:14px;font-weight:900">Sam. 12 · 7–14 h</div></div>
+    </div>
+    <sc-if value="{{ pending }}">
+      <div style="display:flex;gap:10px"><button type="button" class="ap-btn" onClick="{{ accept }}" style="flex:1;background:#384AFF;color:#fff">Accepter</button><button type="button" class="ap-btn" onClick="{{ refuse }}" style="flex:1;background:#F3F3FB;color:#1C1D4F">Refuser</button></div>
+    </sc-if>
+    <sc-if value="{{ answered }}">
+      <div role="status" style="display:flex;align-items:center;gap:10px;background:{{ ansBg }};border-radius:12px;padding:10px 12px"><span style="flex:1;font-size:14px;font-weight:800">{{ ansText }}</span><button type="button" onClick="{{ reset }}" style="border:0;background:#fff;font:800 13px Nunito,sans-serif;padding:8px 12px;border-radius:10px;cursor:pointer;min-height:44px;color:#1C1D4F">Annuler</button></div>
+    </sc-if>
+  </section>
+  <section class="ap-card" style="margin-top:12px;padding:14px 16px 4px">
+    <span class="ap-lbl">Changements récents</span>
+    <div class="ap-row"><span style="flex:none;width:9px;height:9px;border-radius:50%;background:#FF6B5A"></span><span style="flex:1"><span style="display:block;font-size:14px;font-weight:800">Jeu. 10 : 14–21 h → 13–20 h</span><span style="display:block;font-size:12px;color:#5B5C80;font-weight:700">Modifié par Marc D. · hier</span></span></div>
+    <div class="ap-row"><span style="flex:none;width:9px;height:9px;border-radius:50%;background:#384AFF"></span><span style="flex:1"><span style="display:block;font-size:14px;font-weight:800">Planning des fêtes publié</span><span style="display:block;font-size:12px;color:#5B5C80;font-weight:700">Du 14 décembre au 3 janvier</span></span></div>
+  </section>
+  <a href="AppPlus.dc.html" style="margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:1.5px solid #E1E2F2;border-radius:16px;min-height:50px;font-size:15px;font-weight:800"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#384AFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18M9.5 14.5l5 4M14.5 14.5l-5 4"></path></svg>Indiquer mes indisponibilités</a>
+</div><nav aria-label="Navigation principale" style="flex:none;height:calc(62px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E7E8F4;display:flex;padding:0 6px env(safe-area-inset-bottom);box-sizing:border-box;position:relative"><a class="ap-tab" href="AppAccueil.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span>Accueil</span></a><a class="ap-tab" href="AppHeures.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Heures</span></a><a class="ap-tab" href="AppPlanning.dc.html" aria-current="page" style="color:#384AFF"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg><span>Planning</span></a><a class="ap-tab" href="AppConges.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>Congés</span></a><a class="ap-tab" href="AppPlus.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg><span>Plus</span></a></nav>
+</div>
+</template>
+<template id="tpl-AppConges">
+<div style="width:100%;height:100%;box-sizing:border-box;background:#F3F3FB;color:#1C1D4F;font-family:Nunito,system-ui,sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden"><div aria-hidden="true" style="height:max(env(safe-area-inset-top),14px);flex:none"></div>
+<div class="ap-scroll" style="padding:4px 18px 20px">
+  <header style="padding:4px 2px 12px"><h1 style="margin:0;font-size:30px;font-weight:900">Mes congés</h1><p style="margin:2px 0 0;font-size:14px;color:#5B5C80;font-weight:600">Réponse de Marc D. directement ici</p></header>
+  <div style="display:flex;gap:8px">
+    <div style="flex:1;background:#FFE4E0;border-radius:16px;padding:10px 12px"><div style="font-size:20px;font-weight:900">18,5 j</div><div style="font-size:12px;font-weight:700;color:#5B5C80">Congés payés</div></div>
+    <div style="flex:1;background:#FFF3D0;border-radius:16px;padding:10px 12px"><div style="font-size:20px;font-weight:900">3 j</div><div style="font-size:12px;font-weight:700;color:#5B5C80">RTT</div></div>
+    <div style="flex:1;background:#DDF7EC;border-radius:16px;padding:10px 12px"><div style="font-size:20px;font-weight:900">4 j</div><div style="font-size:12px;font-weight:700;color:#5B5C80">Validés</div></div>
+  </div>
+  <section class="ap-card" style="margin-top:12px;display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:17px;font-weight:900">Poser un congé</span><span style="font-size:13px;font-weight:800;color:#5B5C80">Décembre 2026</span></div>
+    <div role="group" aria-label="Type" style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none">
+      <sc-for list="{{ types }}" as="t"><button type="button" class="ap-pill" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="flex:none;border:2px solid {{ t.bd }};background:{{ t.bg }};color:{{ t.fg }}">{{ t.label }}</button></sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center">
+      <span style="font-size:11px;font-weight:800;color:#5B5C80">L</span><span style="font-size:11px;font-weight:800;color:#5B5C80">M</span><span style="font-size:11px;font-weight:800;color:#5B5C80">M</span><span style="font-size:11px;font-weight:800;color:#5B5C80">J</span><span style="font-size:11px;font-weight:800;color:#5B5C80">V</span><span style="font-size:11px;font-weight:800;color:#5B5C80">S</span><span style="font-size:11px;font-weight:800;color:#5B5C80">D</span>
+      <sc-for list="{{ cells }}" as="c"><button type="button" onClick="{{ c.pick }}" aria-label="{{ c.aria }}" style="border:0;cursor:pointer;height:44px;border-radius:10px;padding:0;font:800 14px Nunito,sans-serif;background:{{ c.bg }};color:{{ c.fg }};box-shadow:{{ c.ring }}">{{ c.n }}</button></sc-for>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;background:#F3F3FB;border-radius:16px;padding:10px 10px 10px 14px">
+      <div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:900">{{ summary }}</div><div style="font-size:12px;font-weight:700;color:#5B5C80">{{ after }}</div></div>
+      <button type="button" onClick="{{ send }}" style="border:0;cursor:pointer;background:#384AFF;color:#fff;font:900 14px Nunito,sans-serif;padding:0 14px;border-radius:12px;min-height:44px;white-space:nowrap">Envoyer</button>
+    </div>
+    <sc-if value="{{ sent }}"><div role="status" style="background:#E3F7EE;border:2px solid #2EC98A;border-radius:14px;padding:10px 12px;font-size:14px;font-weight:800;color:#0B6B47">Demande envoyée à Marc D. Vous recevrez une notification.</div></sc-if>
+  </section>
+  <section class="ap-card" style="margin-top:12px;padding:14px 16px 4px">
+    <span class="ap-lbl">Mes demandes</span>
+    <sc-for list="{{ demandes }}" as="d">
+      <div class="ap-row"><span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:800">{{ d.dates }}</span><span style="display:block;font-size:12px;font-weight:700;color:#5B5C80">{{ d.det }}</span></span><span style="font-size:12px;font-weight:900;padding:4px 9px;border-radius:999px;background:{{ d.bg }};color:{{ d.fg }}">{{ d.st }}</span></div>
+    </sc-for>
+  </section>
+</div><nav aria-label="Navigation principale" style="flex:none;height:calc(62px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E7E8F4;display:flex;padding:0 6px env(safe-area-inset-bottom);box-sizing:border-box;position:relative"><a class="ap-tab" href="AppAccueil.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span>Accueil</span></a><a class="ap-tab" href="AppHeures.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Heures</span></a><a class="ap-tab" href="AppPlanning.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg><span>Planning</span></a><a class="ap-tab" href="AppConges.dc.html" aria-current="page" style="color:#384AFF"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>Congés</span></a><a class="ap-tab" href="AppPlus.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg><span>Plus</span></a></nav>
+</div>
+</template>
+<template id="tpl-AppPaie">
+<div style="width:100%;height:100%;box-sizing:border-box;background:#F3F3FB;color:#1C1D4F;font-family:Nunito,system-ui,sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden"><div aria-hidden="true" style="height:max(env(safe-area-inset-top),14px);flex:none"></div>
+<div class="ap-scroll" style="padding:4px 18px 20px">
+  <a href="AppAccueil.dc.html" style="display:flex;align-items:center;gap:4px;font-size:16px;font-weight:800;color:#2B3BD9;padding:4px 0;min-height:44px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Accueil</a>
+  <header style="display:flex;align-items:flex-end;justify-content:space-between;padding:2px 2px 12px"><h1 style="margin:0;font-size:30px;font-weight:900">Fiches de paie</h1>
+    <button type="button" onClick="{{ toggle }}" aria-pressed="{{ show }}" aria-label="{{ tgLabel }}" style="width:46px;height:46px;border-radius:50%;border:1px solid #E7E8F4;background:{{ tgBg }};color:{{ tgFg }};cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></header>
+  <section style="background:#1C1D4F;color:#fff;border-radius:24px;padding:18px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px;font-weight:800;color:#C9CAEE">Bulletin de {{ cur.label }}</span><sc-if value="{{ cur.isNew }}"><span style="background:#FF6B5A;color:#1C1D4F;font-size:11px;font-weight:900;border-radius:999px;padding:3px 9px">Nouveau</span></sc-if></div>
+    <div style="font-size:13px;font-weight:700;color:#C9CAEE;margin-top:14px">Net à payer</div>
+    <div style="font-size:38px;font-weight:900;line-height:1.1">{{ cur.net }}</div>
+    <div style="font-size:13px;font-weight:700;color:#C9CAEE;margin-top:4px">Virement le {{ cur.paid }} · {{ cur.sup }} d'heures sup</div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button type="button" onClick="{{ dl }}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;min-height:44px;background:#fff;color:#1C1D4F;font:900 14px Nunito,sans-serif;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1C1D4F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>PDF</button>
+      <button type="button" onClick="{{ share }}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;min-height:44px;background:rgba(255,255,255,.14);color:#fff;font:900 14px Nunito,sans-serif;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"></path></svg>Partager</button>
+    </div>
+  </section>
+  <sc-if value="{{ hasToast }}"><div role="status" style="margin-top:10px;background:#E3F7EE;border-radius:14px;padding:10px 12px;font-size:14px;font-weight:800;color:#0B6B47">{{ toast }}</div></sc-if>
+  <section class="ap-card" style="margin-top:12px;padding:6px 16px">
+    <sc-for list="{{ lines }}" as="l"><div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #EEEFF8;font-size:14px;font-weight:700"><span>{{ l.k }}</span><span style="font-weight:900">{{ l.v }}</span></div></sc-for>
+    <div style="font-size:12px;color:#5B5C80;font-weight:700;padding:10px 0">Montants masqués par défaut : touchez l'œil pour les afficher.</div>
+  </section>
+  <section class="ap-card" style="margin-top:12px;padding:8px">
+    <sc-for list="{{ months }}" as="m">
+      <button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="width:100%;border:0;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:14px;text-align:left;font-family:Nunito,sans-serif;background:{{ m.bg }};color:{{ m.fg }};min-height:48px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path></svg><span style="flex:1;font-size:15px;font-weight:900">{{ m.label }}</span><span style="font-size:14px;font-weight:800;opacity:.85">{{ m.net }}</span>
+      </button>
+    </sc-for>
+  </section>
+</div><nav aria-label="Navigation principale" style="flex:none;height:calc(62px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E7E8F4;display:flex;padding:0 6px env(safe-area-inset-bottom);box-sizing:border-box;position:relative"><a class="ap-tab" href="AppAccueil.dc.html" aria-current="page" style="color:#384AFF"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span>Accueil</span></a><a class="ap-tab" href="AppHeures.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Heures</span></a><a class="ap-tab" href="AppPlanning.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg><span>Planning</span></a><a class="ap-tab" href="AppConges.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>Congés</span></a><a class="ap-tab" href="AppPlus.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg><span>Plus</span></a></nav>
+</div>
+</template>
+<template id="tpl-AppPause">
+<div style="width:100%;height:100%;box-sizing:border-box;background:#1C1D4F;color:#1C1D4F;font-family:Nunito,system-ui,sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden"><div aria-hidden="true" style="height:max(env(safe-area-inset-top),14px);flex:none"></div>
+<div class="ap-scroll" style="padding:4px 18px 20px;color:#fff">
+  <a href="AppAccueil.dc.html" style="display:flex;align-items:center;gap:4px;font-size:16px;font-weight:800;color:#C9CAEE;min-height:44px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9CAEE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Accueil</a>
+  <h1 style="margin:4px 0 0;font-size:30px;font-weight:900">Ma pause</h1>
+  <p style="margin:2px 0 0;font-size:14px;color:#C9CAEE;font-weight:600">Lancée à 12:40 avec le bouton de votre badge</p>
+  <div style="position:relative;width:250px;height:250px;margin:18px auto 8px">
+    <svg width="250" height="250" viewBox="0 0 300 300" aria-hidden="true" style="transform:rotate(-90deg)"><circle cx="150" cy="150" r="130" fill="none" stroke="#2C2E6B" stroke-width="22"></circle><circle cx="150" cy="150" r="130" fill="none" stroke="{{ ringColor }}" stroke-width="22" stroke-linecap="round" stroke-dasharray="816.8" stroke-dashoffset="{{ dashOff }}"></circle></svg>
+    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-size:13px;font-weight:900;letter-spacing:2px;color:#FFC93C;text-transform:uppercase">{{ statusLabel }}</span><span role="timer" style="font-size:62px;font-weight:900;line-height:1.05">{{ remainLabel }}</span><span style="font-size:14px;font-weight:700;color:#C9CAEE">{{ remainSub }}</span></div>
+  </div>
+  <div style="display:flex;gap:10px">
+    <div style="flex:1;background:#2C2E6B;border-radius:16px;padding:10px 14px"><div style="font-size:12px;font-weight:800;color:#C9CAEE">Début</div><div style="font-size:22px;font-weight:900">12:40</div></div>
+    <div style="flex:1;background:#2C2E6B;border-radius:16px;padding:10px 14px"><div style="font-size:12px;font-weight:800;color:#C9CAEE">Reprise</div><div style="font-size:22px;font-weight:900">13:10</div></div>
+  </div>
+  <div style="background:#fff;color:#1C1D4F;border-radius:20px;padding:4px 16px;margin-top:12px">
+    <button type="button" role="switch" onClick="{{ toggleVib }}" aria-checked="{{ vib }}" style="width:100%;border:0;background:transparent;display:flex;align-items:center;gap:12px;text-align:left;font-family:Nunito,sans-serif;color:#1C1D4F;padding:10px 0;min-height:56px;cursor:pointer">
+      <span style="flex:1"><span style="display:block;font-size:15px;font-weight:800">Badge : vibrer 2 min avant</span><span style="display:block;font-size:12px;font-weight:700;color:#5B5C80">Un rappel discret en rayon</span></span>
+      <span style="flex:none;width:50px;height:30px;border-radius:15px;background:{{ vibBg }};position:relative"><span style="position:absolute;top:3px;left:{{ vibLeft }};width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)"></span></span>
+    </button>
+    <button type="button" role="switch" onClick="{{ toggleNotif }}" aria-checked="{{ notif }}" style="width:100%;border:0;border-top:1px solid #EEEFF8;background:transparent;display:flex;align-items:center;gap:12px;text-align:left;font-family:Nunito,sans-serif;color:#1C1D4F;padding:10px 0;min-height:56px;cursor:pointer">
+      <span style="flex:1"><span style="display:block;font-size:15px;font-weight:800">Notification sur le téléphone</span><span style="display:block;font-size:12px;font-weight:700;color:#5B5C80">En plus de la vibration du badge</span></span>
+      <span style="flex:none;width:50px;height:30px;border-radius:15px;background:{{ notifBg }};position:relative"><span style="position:absolute;top:3px;left:{{ notifLeft }};width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)"></span></span>
+    </button>
+  </div>
+  <sc-if value="{{ running }}"><button type="button" class="ap-btn" onClick="{{ stop }}" style="width:100%;margin-top:12px;background:#FF6B5A;color:#1C1D4F">Terminer ma pause maintenant</button></sc-if>
+  <sc-if value="{{ ended }}"><a href="AppAccueil.dc.html" style="display:block;margin-top:12px;background:#2EC98A;color:#1C1D4F;border-radius:16px;padding:15px;text-align:center;font-size:16px;font-weight:900">Bon retour ! Revenir à l'accueil</a></sc-if>
+  <p style="margin:12px 0 0;font-size:13px;color:#C9CAEE;font-weight:600;line-height:1.4">La pause s'arrête aussi toute seule quand vous appuyez à nouveau sur le bouton du badge.</p>
+</div>
+</div>
+</template>
+<template id="tpl-AppPlus">
+<div style="width:100%;height:100%;box-sizing:border-box;background:#F3F3FB;color:#1C1D4F;font-family:Nunito,system-ui,sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden"><div aria-hidden="true" style="height:max(env(safe-area-inset-top),14px);flex:none"></div>
+<div class="ap-scroll" style="padding:4px 18px 20px">
+  <header style="padding:4px 2px 12px"><h1 style="margin:0;font-size:30px;font-weight:900">Plus</h1></header>
+  <a href="AppBadge.dc.html" class="ap-card" style="display:flex;align-items:center;gap:12px">
+    <span style="width:52px;height:52px;border-radius:50%;background:#FF6B5A;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px">LM</span>
+    <span style="flex:1"><span style="display:block;font-size:17px;font-weight:900">Léa Martin</span><span style="display:block;font-size:13px;font-weight:700;color:#5B5C80">Vendeuse · Magasin de Caen · badge Pause</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A8CAD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+  </a>
+<div class="ap-lbl" style="margin:18px 4px 8px">Mon travail</div><div class="ap-card" style="padding:2px 14px">
+  <a href="AppCorrection.dc.html" style="display:flex;align-items:center;gap:12px;padding:11px 0;border-top:0;min-height:44px"><span style="flex:none;width:36px;height:36px;border-radius:11px;background:#FFE4E0;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1C1D4F" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg></span><span style="flex:1;font-size:15px;font-weight:800">Corriger un pointage</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9CBC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
+  <button type="button" onClick="{{ openIndispo }}" style="width:100%;border:0;border-top:1px solid #EEEFF8;background:transparent;cursor:pointer;text-align:left;font-family:Nunito,sans-serif;color:#1C1D4F;display:flex;align-items:center;gap:12px;padding:11px 0;min-height:44px"><span style="flex:none;width:36px;height:36px;border-radius:11px;background:#E3E6FF;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1C1D4F" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18M9.5 14.5l5 4M14.5 14.5l-5 4"></path></svg></span><span style="flex:1;font-size:15px;font-weight:800">Mes indisponibilités</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9CBC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+  <button type="button" onClick="{{ openAcompte }}" style="width:100%;border:0;border-top:1px solid #EEEFF8;background:transparent;cursor:pointer;text-align:left;font-family:Nunito,sans-serif;color:#1C1D4F;display:flex;align-items:center;gap:12px;padding:11px 0;min-height:44px"><span style="flex:none;width:36px;height:36px;border-radius:11px;background:#DDF7EC;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1C1D4F" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7.5A6 6 0 1 0 17 16.5M4 10.5h9M4 13.5h9"></path></svg></span><span style="flex:1;font-size:15px;font-weight:800">Demande d'acompte</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9CBC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+  <button type="button" onClick="{{ openDocs }}" style="width:100%;border:0;border-top:1px solid #EEEFF8;background:transparent;cursor:pointer;text-align:left;font-family:Nunito,sans-serif;color:#1C1D4F;display:flex;align-items:center;gap:12px;padding:11px 0;min-height:44px"><span style="flex:none;width:36px;height:36px;border-radius:11px;background:#FFF3D0;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1C1D4F" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span><span style="flex:1;font-size:15px;font-weight:800">Documents RH</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9CBC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+  </div>
+  <div class="ap-lbl" style="margin:18px 4px 8px">Vie du magasin</div><div class="ap-card" style="padding:2px 14px">
+  <a href="AppMessages.dc.html" style="display:flex;align-items:center;gap:12px;padding:11px 0;border-top:0;min-height:44px"><span style="flex:none;width:36px;height:36px;border-radius:11px;background:#E3E6FF;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1C1D4F" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"></path></svg></span><span style="flex:1;font-size:15px;font-weight:800">Messages et notes de service</span><span style="background:#FF6B5A;font-size:12px;font-weight:900;border-radius:999px;padding:2px 8px">2</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9CBC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
+  <button type="button" onClick="{{ openIdees }}" style="width:100%;border:0;border-top:1px solid #EEEFF8;background:transparent;cursor:pointer;text-align:left;font-family:Nunito,sans-serif;color:#1C1D4F;display:flex;align-items:center;gap:12px;padding:11px 0;min-height:44px"><span style="flex:none;width:36px;height:36px;border-radius:11px;background:#FFF3D0;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1C1D4F" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"></path></svg></span><span style="flex:1;font-size:15px;font-weight:800">Boîte à idées anonyme</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9CBC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+  <button type="button" onClick="{{ openCse }}" style="width:100%;border:0;border-top:1px solid #EEEFF8;background:transparent;cursor:pointer;text-align:left;font-family:Nunito,sans-serif;color:#1C1D4F;display:flex;align-items:center;gap:12px;padding:11px 0;min-height:44px"><span style="flex:none;width:36px;height:36px;border-radius:11px;background:#FFE4E0;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1C1D4F" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 0 0 4v5h18v-5a2 2 0 0 0 0-4V6H3zM14 6v12"></path></svg></span><span style="flex:1;font-size:15px;font-weight:800">Avantages CSE</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9CBC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+  </div>
+  <div class="ap-lbl" style="margin:18px 4px 8px">Mon compte</div><div class="ap-card" style="padding:2px 14px">
+  <a href="AppBadge.dc.html" style="display:flex;align-items:center;gap:12px;padding:11px 0;border-top:0;min-height:44px"><span style="flex:none;width:36px;height:36px;border-radius:11px;background:#DDF7EC;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1C1D4F" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span><span style="flex:1;font-size:15px;font-weight:800">Mon badge</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9CBC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
+  <button type="button" onClick="{{ openPrivacy }}" style="width:100%;border:0;border-top:1px solid #EEEFF8;background:transparent;cursor:pointer;text-align:left;font-family:Nunito,sans-serif;color:#1C1D4F;display:flex;align-items:center;gap:12px;padding:11px 0;min-height:44px"><span style="flex:none;width:36px;height:36px;border-radius:11px;background:#DDF7EC;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1C1D4F" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></span><span style="flex:1;font-size:15px;font-weight:800">Mes données et confidentialité</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9CBC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+  </div>  <a href="AppConnexion.dc.html" style="margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:16px;min-height:50px;font-size:15px;font-weight:800;color:#B4382A;background:#FFF0EE"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B4382A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M14 16l4-4-4-4M18 12H9"></path></svg>Se déconnecter</a>
+</div>
+<sc-if value="{{ hasSheet }}">
+  <div style="position:absolute;inset:0;background:rgba(28,29,79,.5);display:flex;align-items:flex-end;z-index:5">
+    <div role="dialog" aria-label="{{ sh.title }}" style="width:100%;background:#fff;border-radius:28px 28px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box">
+      <div style="width:40px;height:5px;border-radius:3px;background:#D5D7EE;margin:0 auto 14px"></div>
+      <div style="display:flex;align-items:center;gap:12px"><h2 style="margin:0;flex:1;font-size:21px;font-weight:900">{{ sh.title }}</h2>
+        <button type="button" onClick="{{ close }}" aria-label="Fermer" style="width:40px;height:40px;border-radius:50%;border:0;background:#F3F3FB;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1C1D4F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+      <p style="margin:12px 0 0;font-size:15px;line-height:1.45;font-weight:600;color:#3B3C66">{{ sh.text }}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <sc-for list="{{ sh.opts }}" as="o"><button type="button" class="ap-pill" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="border:2px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button></sc-for>
+      </div>
+      <button type="button" class="ap-btn" onClick="{{ act }}" style="width:100%;margin-top:16px;background:{{ actBg }};color:#fff">{{ actLabel }}</button>
+    </div>
+  </div>
+</sc-if><nav aria-label="Navigation principale" style="flex:none;height:calc(62px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E7E8F4;display:flex;padding:0 6px env(safe-area-inset-bottom);box-sizing:border-box;position:relative"><a class="ap-tab" href="AppAccueil.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span>Accueil</span></a><a class="ap-tab" href="AppHeures.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Heures</span></a><a class="ap-tab" href="AppPlanning.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg><span>Planning</span></a><a class="ap-tab" href="AppConges.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>Congés</span></a><a class="ap-tab" href="AppPlus.dc.html" aria-current="page" style="color:#384AFF"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg><span>Plus</span></a></nav>
+</div>
+</template>
+<template id="tpl-AppMessages">
+<div style="width:100%;height:100%;box-sizing:border-box;background:#F3F3FB;color:#1C1D4F;font-family:Nunito,system-ui,sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden"><div aria-hidden="true" style="height:max(env(safe-area-inset-top),14px);flex:none"></div>
+<div class="ap-scroll" style="padding:4px 18px 20px">
+  <sc-if value="{{ isList }}">
+    <a href="AppAccueil.dc.html" style="display:flex;align-items:center;gap:4px;font-size:16px;font-weight:800;color:#2B3BD9;padding:4px 0;min-height:44px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Accueil</a>
+    <header style="display:flex;align-items:flex-end;justify-content:space-between;padding:2px 2px 12px"><h1 style="margin:0;font-size:30px;font-weight:900">Messages</h1><span style="background:#FF6B5A;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:900">{{ unreadLabel }}</span></header>
+    <div class="ap-card" style="padding:4px 14px">
+      <sc-for list="{{ msgs }}" as="m">
+        <button type="button" onClick="{{ m.pick }}" style="width:100%;border:0;border-top:{{ m.bt }};background:transparent;cursor:pointer;display:flex;gap:10px;align-items:flex-start;text-align:left;padding:12px 0;font-family:Nunito,sans-serif;color:#1C1D4F;min-height:56px">
+          <span style="flex:none;width:9px;height:9px;border-radius:50%;margin-top:7px;background:{{ m.dot }}"></span>
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:{{ m.fw }};line-height:1.3">{{ m.title }}</span><span style="display:block;font-size:12px;font-weight:700;color:#5B5C80;margin-top:2px">{{ m.from }} · {{ m.date }}</span></span>
+          <sc-if value="{{ m.important }}"><span style="flex:none;font-size:11px;font-weight:900;padding:3px 7px;border-radius:999px;background:#FFC93C">Important</span></sc-if>
+        </button>
+      </sc-for>
+    </div>
+  </sc-if>
+  <sc-if value="{{ isDetail }}">
+    <button type="button" onClick="{{ back }}" style="display:flex;align-items:center;gap:4px;border:0;background:transparent;font:800 16px Nunito,sans-serif;color:#2B3BD9;padding:4px 0;min-height:44px;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B3BD9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Messages</button>
+    <article class="ap-card" style="margin-top:6px;padding:18px">
+      <div style="font-size:13px;font-weight:800;color:#5B5C80">{{ cur.from }} · {{ cur.date }}</div>
+      <h2 style="margin:4px 0 10px;font-size:22px;font-weight:900;line-height:1.2">{{ cur.title }}</h2>
+      <p style="margin:0;font-size:16px;line-height:1.55;font-weight:600;white-space:pre-line">{{ cur.body }}</p>
+      <sc-if value="{{ cur.needAck }}"><button type="button" class="ap-btn" onClick="{{ ack }}" style="width:100%;margin-top:16px;background:#384AFF;color:#fff">J'ai lu et compris</button></sc-if>
+      <sc-if value="{{ cur.acked }}"><div role="status" style="margin-top:16px;background:#E3F7EE;border-radius:14px;padding:12px;font-size:14px;font-weight:800;color:#0B6B47">Lecture confirmée à 12:41</div></sc-if>
+    </article>
+  </sc-if>
+</div><nav aria-label="Navigation principale" style="flex:none;height:calc(62px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E7E8F4;display:flex;padding:0 6px env(safe-area-inset-bottom);box-sizing:border-box;position:relative"><a class="ap-tab" href="AppAccueil.dc.html" aria-current="page" style="color:#384AFF"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span>Accueil</span></a><a class="ap-tab" href="AppHeures.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Heures</span></a><a class="ap-tab" href="AppPlanning.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg><span>Planning</span></a><a class="ap-tab" href="AppConges.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>Congés</span></a><a class="ap-tab" href="AppPlus.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg><span>Plus</span></a></nav>
+</div>
+</template>
+<template id="tpl-AppBadge">
+<div style="width:100%;height:100%;box-sizing:border-box;background:#F3F3FB;color:#1C1D4F;font-family:Nunito,system-ui,sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden"><div aria-hidden="true" style="height:max(env(safe-area-inset-top),14px);flex:none"></div>
+<div class="ap-scroll" style="padding:4px 18px 20px">
+  <a href="AppPlus.dc.html" style="display:flex;align-items:center;gap:4px;font-size:16px;font-weight:800;color:#2B3BD9;padding:4px 0;min-height:44px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Plus</a>
+  <h1 style="margin:2px 2px 12px;font-size:30px;font-weight:900">Mon badge</h1>
+  <section style="background:#1C1D4F;border-radius:26px;padding:20px;display:flex;gap:16px;align-items:center;color:#fff">
+    <span style="flex:none;opacity:{{ fobOp }}"><svg width="78" height="98" viewBox="0 0 120 150" aria-hidden="true"><path d="M60 4C77 4 85 15 91 27L108 61C113 71 112 80 112 92A52 52 0 1 1 8 92C8 80 7 71 12 61L29 27C35 15 43 4 60 4Z" fill="#FF6B5A"></path><rect x="46" y="16" width="28" height="11" rx="5.5" fill="#1C1D4F"></rect><circle cx="60" cy="42" r="3.4" fill="#2EC98A"></circle><circle cx="60" cy="96" r="33" fill="#E2523F"></circle><circle cx="60" cy="94" r="31" fill="#fff"></circle><rect x="49" y="80" width="8" height="28" rx="4" fill="#1C1D4F"></rect><rect x="63" y="80" width="8" height="28" rx="4" fill="#1C1D4F"></rect></svg></span>
+    <div style="flex:1"><div style="font-size:13px;font-weight:800;color:#C9CAEE">TEAMPO Pause · RFID UHF</div><div style="font-size:22px;font-weight:900">N° 0427</div>
+      <span style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;font-weight:900;padding:5px 10px;border-radius:999px;background:{{ stBg }};color:{{ stFg }}"><span style="width:8px;height:8px;border-radius:50%;background:{{ stDot }}"></span>{{ stLabel }}</span></div>
+  </section>
+  <sc-if value="{{ isLost }}">
+    <div role="status" style="margin-top:12px;background:#FFF0EE;border:2px solid #FFC2B9;border-radius:18px;padding:14px;font-size:14px;font-weight:700;line-height:1.45">Badge désactivé à 12:42. Un nouveau badge vous attend au poste RH. En attendant, pointez sur la borne de la salle de pause avec votre code personnel.
+      <button type="button" onClick="{{ found }}" style="display:block;margin-top:10px;border:0;background:#fff;color:#1C1D4F;font:800 14px Nunito,sans-serif;padding:10px 14px;border-radius:12px;cursor:pointer;min-height:44px">Je l'ai retrouvé</button></div>
+  </sc-if>
+  <section class="ap-card" style="margin-top:12px;padding:14px 16px 4px">
+    <span class="ap-lbl">Derniers passages détectés</span>
+    <sc-for list="{{ passes }}" as="p">
+      <div class="ap-row"><span style="flex:none;width:34px;height:34px;border-radius:10px;background:{{ p.bg }};display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900">{{ p.ic }}</span><span style="flex:1"><span style="display:block;font-size:14px;font-weight:800">{{ p.t }}</span><span style="display:block;font-size:12px;font-weight:700;color:#5B5C80">{{ p.s }}</span></span><span style="font-size:15px;font-weight:900">{{ p.h }}</span></div>
+    </sc-for>
+  </section>
+  <section style="margin-top:12px;background:#DDF7EC;border-radius:18px;padding:14px;display:flex;gap:10px;align-items:flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B6B47" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg><span style="font-size:14px;font-weight:700;line-height:1.45;color:#0B4A33">Votre badge n'est lu qu'aux accès du magasin. Aucune géolocalisation, aucun suivi dans les rayons.</span></section>
+  <sc-if value="{{ isOk }}"><button type="button" class="ap-btn" onClick="{{ ask }}" style="width:100%;margin-top:12px;background:#FFF0EE;color:#B4382A">J'ai perdu mon badge</button></sc-if>
+  <sc-if value="{{ isConfirm }}">
+    <div style="margin-top:12px;background:#fff;border:2px solid #FF6B5A;border-radius:18px;padding:14px">
+      <div style="font-size:15px;font-weight:900">Désactiver le badge n° 0427 ?</div><div style="font-size:13px;font-weight:700;color:#5B5C80;margin-top:2px">Il ne sera plus reconnu par les lecteurs. Votre manager est prévenu.</div>
+      <div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="ap-btn" onClick="{{ lose }}" style="flex:1;background:#FF6B5A;color:#1C1D4F">Désactiver</button><button type="button" class="ap-btn" onClick="{{ found }}" style="flex:1;background:#F3F3FB;color:#1C1D4F">Annuler</button></div>
+    </div>
+  </sc-if>
+</div><nav aria-label="Navigation principale" style="flex:none;height:calc(62px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E7E8F4;display:flex;padding:0 6px env(safe-area-inset-bottom);box-sizing:border-box;position:relative"><a class="ap-tab" href="AppAccueil.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span>Accueil</span></a><a class="ap-tab" href="AppHeures.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Heures</span></a><a class="ap-tab" href="AppPlanning.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg><span>Planning</span></a><a class="ap-tab" href="AppConges.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>Congés</span></a><a class="ap-tab" href="AppPlus.dc.html" aria-current="page" style="color:#384AFF"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg><span>Plus</span></a></nav>
+</div>
+</template>
+<template id="tpl-AppCorrection">
+<div style="width:100%;height:100%;box-sizing:border-box;background:#F3F3FB;color:#1C1D4F;font-family:Nunito,system-ui,sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden"><div aria-hidden="true" style="height:max(env(safe-area-inset-top),14px);flex:none"></div>
+<div class="ap-scroll" style="padding:4px 18px 20px">
+  <a href="AppHeures.dc.html" style="display:flex;align-items:center;gap:4px;font-size:16px;font-weight:800;color:#2B3BD9;padding:4px 0;min-height:44px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Mes heures</a>
+  <h1 style="margin:2px 2px 2px;font-size:28px;font-weight:900;line-height:1.15">Corriger un pointage</h1>
+  <p style="margin:0 2px 12px;font-size:14px;color:#5B5C80;font-weight:600">Votre manager reçoit la demande et la valide</p>
+  <div style="display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px">
+    <sc-for list="{{ days }}" as="d">
+      <button type="button" onClick="{{ d.pick }}" aria-pressed="{{ d.on }}" style="flex:none;border:0;cursor:pointer;border-radius:16px;padding:10px 12px;text-align:left;font-family:Nunito,sans-serif;background:{{ d.bg }};color:{{ d.fg }};min-height:64px">
+        <span style="display:block;font-size:14px;font-weight:900">{{ d.label }}</span><span style="display:block;font-size:12px;font-weight:700;opacity:.85">{{ d.det }}</span>
+        <span style="display:inline-block;margin-top:4px;font-size:11px;font-weight:900;padding:2px 7px;border-radius:999px;background:{{ d.chipBg }};color:#1C1D4F">{{ d.chip }}</span>
+      </button>
+    </sc-for>
+  </div>
+  <section class="ap-card" style="margin-top:12px;display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:14px;font-weight:700;color:#5B5C80">{{ info }}</div>
+    <div><div style="font-size:14px;font-weight:800;margin-bottom:8px">Que s'est-il passé ?</div>
+      <div role="group" aria-label="Motif" style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ reasons }}" as="r"><button type="button" class="ap-pill" onClick="{{ r.pick }}" aria-pressed="{{ r.on }}" style="border:2px solid {{ r.bd }};background:{{ r.bg }};color:{{ r.fg }}">{{ r.label }}</button></sc-for></div></div>
+    <div><div style="font-size:14px;font-weight:800;margin-bottom:6px">Heure réelle de départ</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;background:#F3F3FB;border-radius:16px;padding:6px">
+        <button type="button" onClick="{{ minus }}" aria-label="Retirer 5 minutes" style="width:52px;height:52px;border-radius:14px;border:0;background:#fff;cursor:pointer;font:900 26px Nunito,sans-serif;color:#1C1D4F">–</button>
+        <span style="font-size:36px;font-weight:900">{{ timeLabel }}</span>
+        <button type="button" onClick="{{ plus }}" aria-label="Ajouter 5 minutes" style="width:52px;height:52px;border-radius:14px;border:0;background:#fff;cursor:pointer;font:900 26px Nunito,sans-serif;color:#1C1D4F">+</button>
+      </div></div>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:800">Un mot pour votre manager
+      <textarea name="note" rows="2" placeholder="Ex. : sortie par le quai avec la livraison" style="font:600 15px Nunito,sans-serif;color:#1C1D4F;border:1.5px solid #E1E2F2;border-radius:14px;padding:10px 12px;resize:none;background:#F9F9FD"></textarea></label>
+    <div style="background:#F3F3FB;border-radius:14px;padding:10px 12px"><div style="font-size:15px;font-weight:900">Journée recalculée : {{ total }}</div><div style="font-size:12px;font-weight:700;color:#5B5C80">Compteur mis à jour dès la validation</div></div>
+    <button type="button" class="ap-btn" onClick="{{ send }}" style="background:{{ btnBg }};color:#fff">{{ btnLabel }}</button>
+  </section>
+</div><nav aria-label="Navigation principale" style="flex:none;height:calc(62px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E7E8F4;display:flex;padding:0 6px env(safe-area-inset-bottom);box-sizing:border-box;position:relative"><a class="ap-tab" href="AppAccueil.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span>Accueil</span></a><a class="ap-tab" href="AppHeures.dc.html" aria-current="page" style="color:#384AFF"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Heures</span></a><a class="ap-tab" href="AppPlanning.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg><span>Planning</span></a><a class="ap-tab" href="AppConges.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>Congés</span></a><a class="ap-tab" href="AppPlus.dc.html" style="color:#5F6188"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg><span>Plus</span></a></nav>
+</div>
+</template>
+<script>
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(o) { this.state = Object.assign({}, this.state, typeof o === 'function' ? o(this.state) : o); if (this.__r) this.__r(); }
+  forceUpdate() { if (this.__r) this.__r(); }
+}
+const SCREENS = {};
+SCREENS["AppConnexion"] = (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { pin: '', err: false }; }
+  renderVals() {
+    const s = this.state;
+    const ok = s.pin === '0000';
+    const add = (d) => () => {
+      const p = this.state.pin;
+      if (p.length >= 4 || this.state.err) return;
+      const n = p + d;
+      if (n.length === 4 && n !== '0000') {
+        this.setState({ pin: n, err: true });
+        if (navigator.vibrate) { try { navigator.vibrate(120); } catch (e) {} }
+        setTimeout(() => this.setState({ pin: '', err: false }), 900);
+      } else this.setState({ pin: n });
+    };
+    const labels = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'];
+    return {
+      ready: ok, notReady: !ok,
+      hint: ok ? 'Code correct' : s.err ? 'Code incorrect, réessayez' : 'Entrez votre code personnel',
+      hintColor: s.err ? '#FFB4A9' : '#C9CAEE',
+      shake: s.err ? '6px' : '0',
+      dots: [0, 1, 2, 3].map((i) => ({ bg: i < s.pin.length ? (s.err ? '#FF6B5A' : '#fff') : 'transparent', bd: s.err ? '#FF6B5A' : '#fff' })),
+      keys: labels.map((l) => ({
+        label: l, aria: l === '⌫' ? 'Effacer' : 'Chiffre ' + l, vis: l === '' ? 'hidden' : 'visible',
+        bg: l === '⌫' ? 'transparent' : 'rgba(255,255,255,.12)',
+        press: l === '⌫' ? () => { if (!this.state.err) this.setState({ pin: this.state.pin.slice(0, -1) }); } : l === '' ? () => {} : add(l)
+      }))
+    };
+  }
+}
+return Component;
+})();
+SCREENS["AppAccueil"] = (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { read: false }; }
+  renderVals() {
+    const r = this.state.read;
+    return {
+      week: [{ h: '100%', c: '#384AFF' }, { h: '53%', c: '#FF6B5A' }, { h: '0%', c: '#384AFF' }, { h: '0%', c: '#384AFF' }, { h: '0%', c: '#384AFF' }, { h: '0%', c: '#384AFF' }],
+      readLabel: r ? 'Tout est lu' : 'Tout marquer lu',
+      readAll: () => this.setState({ read: true }),
+      nfw: r ? 600 : 800, ndot: r ? 'transparent' : '#FF6B5A'
+    };
+  }
+}
+return Component;
+})();
+SCREENS["AppHeures"] = (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { view: 'semaine', exported: false }; }
+  renderVals() {
+    const v = this.state.view;
+    const opts = [['jour', 'Jour'], ['semaine', 'Semaine'], ['mois', 'Mois']];
+    const k = { jour: ['Aujourd\'hui', '3 h 43', 'sur 7 h prévues'], semaine: ['Cette semaine', '10 h 48', 'reste 24 h 12'], mois: ['Décembre', '48 h 03', '+2 h 15 sup'] }[v];
+    return {
+      segs: opts.map(([key, label]) => ({ label, on: v === key, bg: v === key ? '#384AFF' : 'transparent', fg: v === key ? '#fff' : '#1C1D4F', pick: () => this.setState({ view: key }) })),
+      isJour: v === 'jour', isSemaine: v === 'semaine', isMois: v === 'mois',
+      k1l: k[0], k1: k[1], k1s: k[2],
+      week: [
+        { l: 'L', v: '7h05', h: '79%', c: '#384AFF' }, { l: 'M', v: '3h43', h: '41%', c: '#FF6B5A' },
+        { l: 'M', v: '7h', h: '78%', c: '#E1E3FA' }, { l: 'J', v: '7h', h: '78%', c: '#E1E3FA' },
+        { l: 'V', v: '7h', h: '78%', c: '#E1E3FA' }, { l: 'S', v: '—', h: '0%', c: '#E1E3FA' }
+      ],
+      events: [
+        { t: 'Arrivée', s: 'Lecteur de l\'entrée du personnel', h: '08:57', c: '#2EC98A' },
+        { t: 'Pause prévue', s: 'Lancée avec le bouton du badge', h: '12:40', c: '#FFC93C' },
+        { t: 'Reprise prévue', s: 'Le badge vibre à la fin', h: '13:10', c: '#E1E3FA' },
+        { t: 'Départ prévu', s: '7 h 00 de travail effectif', h: '16:30', c: '#E1E3FA' }
+      ],
+      month: [
+        { w: 'Sem. 49 · 30 nov.–6 déc.', v: '37 h 15', pct: '100%', c: '#384AFF' },
+        { w: 'Sem. 50 · 7–13 déc.', v: '10 h 48', pct: '29%', c: '#FF6B5A' },
+        { w: 'Sem. 51 · 14–20 déc.', v: '—', pct: '0%', c: '#384AFF' }
+      ],
+      exLabel: this.state.exported ? 'Relevé ajouté à vos documents ✓' : 'Télécharger mon relevé (PDF)',
+      exBg: this.state.exported ? '#0B6B47' : '#1C1D4F',
+      exportPdf: () => this.setState({ exported: true })
+    };
+  }
+}
+return Component;
+})();
+SCREENS["AppPlanning"] = (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 1, swap: null }; }
+  renderVals() {
+    const s = this.state, sw = s.swap;
+    const data = [
+      { day: 'Lun', num: 7, time: '08:55 – 16:30', place: 'Rayon textile · fait', tag: 'Fait', tagBg: '#BFEFD9' },
+      { day: 'Mar', num: 8, time: '09:00 – 16:30', place: 'Rayon textile · pause 30 min', tag: 'Aujourd\'hui', tagBg: '#FFC93C' },
+      { day: 'Mer', num: 9, time: '09:00 – 17:00', place: 'Rayon textile' },
+      { day: 'Jeu', num: 10, time: '13:00 – 20:00', place: 'Rayon textile', tag: 'Modifié', tagBg: '#FFDCD7' },
+      sw === 'ok' ? { day: 'Ven', num: 11, time: 'Repos', place: 'si l\'échange est validé', tag: 'En attente', tagBg: '#FFE7A6' } : { day: 'Ven', num: 11, time: '13:00 – 20:00', place: 'Rayon textile', tag: sw === null ? 'Échange ?' : '', tagBg: '#FFE7A6' },
+      sw === 'ok' ? { day: 'Sam', num: 12, time: '07:00 – 14:00', place: 'Inventaire', tag: 'En attente', tagBg: '#FFE7A6' } : { day: 'Sam', num: 12, time: 'Repos', place: '' },
+      { day: 'Dim', num: 13, time: 'Repos', place: '' }
+    ];
+    const c = data[s.sel];
+    const work = (d) => d.time !== 'Repos';
+    return {
+      days: data.map((d, i) => ({
+        day: d.day, num: d.num, on: i === s.sel,
+        bg: i === s.sel ? '#384AFF' : i === 1 ? '#E3E6FF' : '#fff', fg: i === s.sel ? '#fff' : '#1C1D4F',
+        dot: work(d) ? (i === s.sel ? '#fff' : '#384AFF') : 'transparent',
+        pick: () => this.setState({ sel: i })
+      })),
+      cur: { label: (c.day === 'Mar' ? 'Mardi' : c.day === 'Lun' ? 'Lundi' : c.day === 'Mer' ? 'Mercredi' : c.day === 'Jeu' ? 'Jeudi' : c.day === 'Ven' ? 'Vendredi' : c.day === 'Sam' ? 'Samedi' : 'Dimanche') + ' ' + c.num + ' décembre', time: c.time, place: c.place || 'Bon repos !', hasTag: !!c.tag, tag: c.tag || '', tagBg: c.tagBg || '#fff', bd: work(c) ? '#E7E8F4' : '#E7E8F4', icBg: work(c) ? '#E3E6FF' : '#F3F3FB' },
+      pending: sw === null, answered: sw !== null,
+      ansBg: sw === 'ok' ? '#E3F7EE' : '#F3F3FB',
+      ansText: sw === 'ok' ? 'Accepté : la demande part chez Marc D.' : 'Refusé, Karim est prévenu.',
+      accept: () => this.setState({ swap: 'ok' }), refuse: () => this.setState({ swap: 'no' }), reset: () => this.setState({ swap: null })
+    };
+  }
+}
+return Component;
+})();
+SCREENS["AppConges"] = (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { start: 21, end: 23, type: 'cp', sent: false }; }
+  renderVals() {
+    const s = this.state;
+    const names = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+    const dow = (d) => d % 7;
+    const blocked = (d) => d < 8 || dow(d) === 6 || d === 25 || d >= 28;
+    const end = s.end || s.start;
+    const cells = [{ n: 30, aria: '30 novembre', bg: 'transparent', fg: '#A3A4BF', ring: 'none', pick: () => {} }];
+    for (let d = 1; d <= 31; d++) {
+      const inR = d >= s.start && d <= end && !blocked(d);
+      cells.push({
+        n: d, aria: names[dow(d)] + ' ' + d + ' décembre',
+        bg: inR ? '#384AFF' : d >= 28 ? '#BFEFD9' : d === 25 ? '#FFDCD7' : '#F6F6FC',
+        fg: inR ? '#fff' : (d < 8 || dow(d) === 6) ? '#A3A4BF' : '#1C1D4F',
+        ring: d === 8 ? 'inset 0 0 0 2px #FF6B5A' : 'none',
+        pick: () => {
+          if (blocked(d)) return;
+          if (!s.start || s.end) this.setState({ start: d, end: null, sent: false });
+          else if (d >= s.start) this.setState({ end: d, sent: false });
+          else this.setState({ start: d, sent: false });
+        }
+      });
+    }
+    [1, 2, 3].forEach((n) => cells.push({ n, aria: n + ' janvier', bg: 'transparent', fg: '#A3A4BF', ring: 'none', pick: () => {} }));
+    let n = 0;
+    for (let d = s.start; d <= end; d++) if (!blocked(d)) n++;
+    const lbl = { cp: 'Congés payés', rtt: 'RTT', ss: 'Sans solde', fam: 'Événement familial' };
+    const bal = { cp: 18.5, rtt: 3 };
+    const summary = s.end ? 'Du ' + s.start + ' au ' + s.end + ' déc. · ' + n + (n > 1 ? ' jours' : ' jour') : 'Le ' + s.start + ' déc. · ' + n + ' jour';
+    let after = s.end ? lbl[s.type] : 'Touchez la date de fin';
+    if (s.end && bal[s.type] !== undefined) after = bal[s.type] - n < 0 ? 'Solde insuffisant' : 'Solde après : ' + String(bal[s.type] - n).replace('.', ',') + ' j';
+    const demandes = [];
+    if (s.sent) demandes.push({ dates: summary.split(' · ')[0], det: n + ' j · ' + lbl[s.type], st: 'En attente', bg: '#FFE7A6', fg: '#1C1D4F' });
+    demandes.push({ dates: 'Du 28 au 31 décembre', det: '4 j · Congés payés', st: 'Acceptée', bg: '#BFEFD9', fg: '#0B6B47' }, { dates: 'Vendredi 13 novembre', det: '1 j · RTT', st: 'Acceptée', bg: '#BFEFD9', fg: '#0B6B47' });
+    return {
+      cells, summary, after, demandes, sent: s.sent,
+      types: Object.keys(lbl).map((k) => ({ label: lbl[k], on: s.type === k, bg: s.type === k ? '#1C1D4F' : '#fff', fg: s.type === k ? '#fff' : '#1C1D4F', bd: s.type === k ? '#1C1D4F' : '#E1E2F2', pick: () => this.setState({ type: k, sent: false }) })),
+      send: () => this.setState({ sent: true })
+    };
+  }
+}
+return Component;
+})();
+SCREENS["AppPaie"] = (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { show: false, sel: 0, toast: '' }; }
+  renderVals() {
+    const s = this.state;
+    const mask = (v) => (s.show ? v : '•••• €');
+    const data = [
+      { label: 'novembre 2026', paid: '30/11', sup: '4 h 30', base: '1 850,00 €', hs: '68,62 €', brut: '1 918,62 €', cot: '– 422,10 €', net: '1 496,52 €', isNew: true },
+      { label: 'octobre 2026', paid: '30/10', sup: '2 h 00', base: '1 850,00 €', hs: '30,50 €', brut: '1 880,50 €', cot: '– 413,71 €', net: '1 466,79 €' },
+      { label: 'septembre 2026', paid: '30/09', sup: '0 h', base: '1 850,00 €', hs: '0,00 €', brut: '1 850,00 €', cot: '– 407,00 €', net: '1 443,00 €' },
+      { label: 'août 2026', paid: '31/08', sup: '0 h', base: '1 850,00 €', hs: '0,00 €', brut: '1 850,00 €', cot: '– 407,00 €', net: '1 443,00 €' },
+      { label: 'juillet 2026', paid: '31/07', sup: '3 h 15', base: '1 850,00 €', hs: '49,56 €', brut: '1 899,56 €', cot: '– 417,90 €', net: '1 481,66 €' }
+    ];
+    const c = data[s.sel];
+    const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+    return {
+      show: s.show, tgLabel: s.show ? 'Masquer les montants' : 'Afficher les montants',
+      tgBg: s.show ? '#1C1D4F' : '#fff', tgFg: s.show ? '#fff' : '#1C1D4F',
+      toggle: () => this.setState({ show: !s.show }),
+      cur: { label: c.label, paid: c.paid, sup: c.sup, net: mask(c.net), isNew: !!c.isNew },
+      lines: [{ k: 'Salaire de base', v: mask(c.base) }, { k: 'Heures sup (+25 %)', v: mask(c.hs) }, { k: 'Brut', v: mask(c.brut) }, { k: 'Cotisations', v: mask(c.cot) }],
+      months: data.map((m, i) => ({ label: cap(m.label), net: mask(m.net), on: i === s.sel, bg: i === s.sel ? '#384AFF' : 'transparent', fg: i === s.sel ? '#fff' : '#1C1D4F', pick: () => this.setState({ sel: i, toast: '' }) })),
+      hasToast: !!s.toast, toast: s.toast,
+      dl: () => this.setState({ toast: 'PDF enregistré dans vos fichiers' }),
+      share: () => this.setState({ toast: 'Lien sécurisé copié, valable 24 h' })
+    };
+  }
+}
+return Component;
+})();
+SCREENS["AppPause"] = (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { left: 30 * 60, running: true, vib: true, notif: true }; }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      if (!this.state.running) return;
+      if (this.state.left <= 1) this.setState({ left: 0, running: false });
+      else this.setState({ left: this.state.left - 1 });
+    }, 1000);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const s = this.state, total = 30 * 60, ended = !s.running;
+    const mm = String(Math.floor(s.left / 60)).padStart(2, '0'), ss = String(s.left % 60).padStart(2, '0');
+    const used = Math.round((total - s.left) / 60);
+    return {
+      running: s.running, ended,
+      ringColor: s.left <= 120 ? '#FF6B5A' : '#2EC98A',
+      dashOff: (816.8 * (1 - s.left / total)).toFixed(1),
+      statusLabel: ended ? 'Terminée' : 'En cours',
+      remainLabel: ended ? '00:00' : mm + ':' + ss,
+      remainSub: ended ? used + ' min de pause' : 'restantes',
+      stop: () => this.setState({ running: false }),
+      vib: s.vib, notif: s.notif,
+      vibBg: s.vib ? '#2EC98A' : '#C9CBE0', vibLeft: s.vib ? '23px' : '3px',
+      notifBg: s.notif ? '#2EC98A' : '#C9CBE0', notifLeft: s.notif ? '23px' : '3px',
+      toggleVib: () => this.setState({ vib: !s.vib }), toggleNotif: () => this.setState({ notif: !s.notif })
+    };
+  }
+}
+return Component;
+})();
+SCREENS["AppPlus"] = (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sheet: null, opt: 0, done: false }; }
+  renderVals() {
+    const s = this.state;
+    const sheets = {
+      indispo: { title: 'Mes indisponibilités', text: 'Cours, enfants, rendez-vous : prévenez avant que le planning de janvier soit préparé (15 décembre).', opts: ['Mardi soir', 'Jeudi soir', 'Samedi matin'], action: 'Envoyer à Marc D.', ok: 'Envoyé à Marc D. ✓' },
+      acompte: { title: 'Demande d\'acompte', text: 'Une partie de votre salaire versée le 11 décembre, retirée de la paie de décembre. Seul le service paie voit la demande.', opts: ['100 €', '200 €', '300 €'], action: 'Envoyer au service paie', ok: 'Demande envoyée au service paie ✓' },
+      docs: { title: 'Documents RH', text: 'Attestation employeur, attestation de salaire, contrat, carte de mutuelle : générés à la demande, à votre nom.', opts: ['Attestation employeur', 'Mutuelle', 'Contrat'], action: 'Recevoir le PDF', ok: 'PDF ajouté à vos fichiers ✓' },
+      idees: { title: 'Boîte à idées', text: 'Proposez une amélioration, de façon anonyme si vous le souhaitez. Les collègues peuvent la soutenir.', opts: ['Organisation', 'Ambiance', 'Sécurité'], action: 'Écrire mon idée', ok: 'Merci ! Idée publiée anonymement ✓' },
+      cse: { title: 'Avantages CSE', text: 'Billetterie, chèques-vacances, salle de sport partenaire, repas de fin d\'année : il vous reste 85 € de participation en 2026.', opts: ['Cinéma 6,50 €', 'Repas du 18/12', 'Sport −20 %'], action: 'J\'en profite', ok: 'Envoyé sur votre téléphone ✓' },
+      privacy: { title: 'Mes données', text: 'Votre badge n\'est lu qu\'aux accès du magasin : aucune géolocalisation, aucun suivi dans les rayons. Vous pouvez demander une copie de vos données à tout moment.', opts: [], action: 'Demander une copie de mes données', ok: 'Demande envoyée au service RH ✓' }
+    };
+    const open = (k) => () => this.setState({ sheet: k, opt: 0, done: false });
+    const sh = s.sheet ? sheets[s.sheet] : null;
+    return {
+      hasSheet: !!sh,
+      openIndispo: open('indispo'), openAcompte: open('acompte'), openDocs: open('docs'), openIdees: open('idees'), openCse: open('cse'), openPrivacy: open('privacy'),
+      sh: sh ? { ...sh, opts: sh.opts.map((o, i) => ({ label: o, on: i === s.opt, bg: i === s.opt ? '#1C1D4F' : '#fff', fg: i === s.opt ? '#fff' : '#1C1D4F', bd: i === s.opt ? '#1C1D4F' : '#E1E2F2', pick: () => this.setState({ opt: i, done: false }) })) } : { title: '', text: '', opts: [] },
+      actLabel: sh ? (s.done ? sh.ok : sh.action) : '', actBg: s.done ? '#0B6B47' : '#384AFF',
+      act: () => this.setState({ done: true }),
+      close: () => this.setState({ sheet: null })
+    };
+  }
+}
+return Component;
+})();
+SCREENS["AppMessages"] = (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: null, read: {}, acked: {} }; }
+  renderVals() {
+    const s = this.state;
+    const data = [
+      { title: 'Horaires d\'ouverture pendant les fêtes', from: 'Direction du magasin', date: 'hier', important: true, ack: true, body: 'Du 14 au 31 décembre, le magasin ouvre de 9 h à 21 h, et exceptionnellement le dimanche 20 décembre.\n\nLes plannings correspondants sont dans l\'onglet Planning.' },
+      { title: 'Inventaire du samedi 12 décembre', from: 'Responsable logistique', date: 'lundi', important: false, ack: true, body: 'Prise de poste à 7 h 00 pour les équipes concernées.\n\nPetit-déjeuner offert en salle de pause. Pensez à vos chaussures de sécurité.' },
+      { title: 'Nouvelle procédure d\'ouverture des caisses', from: 'Direction du magasin', date: '1er déc.', important: false, ack: false, pre: true, body: 'Le fond de caisse est désormais compté à deux, par l\'hôte ou l\'hôtesse de caisse et le responsable de secteur.' },
+      { title: 'Repas de fin d\'année du CSE', from: 'CSE', date: '28 nov.', important: false, ack: false, pre: true, body: 'Vendredi 18 décembre après la fermeture. Inscriptions jusqu\'au 15 décembre dans Plus › Avantages CSE.' }
+    ];
+    const isRead = (i) => !!s.read[i] || !!data[i].pre;
+    const unread = data.filter((d, i) => !isRead(i)).length;
+    const c = s.sel === null ? data[0] : data[s.sel];
+    return {
+      isList: s.sel === null, isDetail: s.sel !== null,
+      unreadLabel: unread ? unread + (unread > 1 ? ' non lus' : ' non lu') : 'Tout est lu',
+      msgs: data.map((d, i) => ({ ...d, bt: i ? '1px solid #EEEFF8' : '0', dot: isRead(i) ? 'transparent' : '#FF6B5A', fw: isRead(i) ? 700 : 900, pick: () => this.setState({ sel: i, read: Object.assign({}, s.read, { [i]: true }) }) })),
+      cur: { ...c, needAck: s.sel !== null && c.ack && !s.acked[s.sel], acked: s.sel !== null && c.ack && !!s.acked[s.sel] },
+      back: () => this.setState({ sel: null }),
+      ack: () => this.setState({ acked: Object.assign({}, s.acked, { [s.sel]: true }) })
+    };
+  }
+}
+return Component;
+})();
+SCREENS["AppBadge"] = (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: 'ok' }; }
+  renderVals() {
+    const st = this.state.step, lost = st === 'lost';
+    return {
+      isOk: st === 'ok', isConfirm: st === 'confirm', isLost: lost,
+      fobOp: lost ? '.35' : '1',
+      stLabel: lost ? 'Désactivé' : 'Actif', stBg: lost ? '#FFDCD7' : '#DDF7EC', stFg: lost ? '#B4382A' : '#0B6B47', stDot: lost ? '#FF6B5A' : '#2EC98A',
+      passes: [
+        { t: 'Entrée', s: 'Aujourd\'hui · accès personnel', h: '08:57', ic: '↓', bg: '#DDF7EC' },
+        { t: 'Sortie', s: 'Hier · accès personnel', h: '16:33', ic: '↑', bg: '#FFE4E0' },
+        { t: 'Pause (bouton)', s: 'Hier · 30 min', h: '12:31', ic: 'II', bg: '#FFF3D0' },
+        { t: 'Entrée', s: 'Hier · quai de réception', h: '08:58', ic: '↓', bg: '#DDF7EC' }
+      ],
+      ask: () => this.setState({ step: 'confirm' }), lose: () => this.setState({ step: 'lost' }), found: () => this.setState({ step: 'ok' })
+    };
+  }
+}
+return Component;
+})();
+SCREENS["AppCorrection"] = (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 0, reason: 0, dep: 17 * 60, sent: false }; }
+  renderVals() {
+    const s = this.state;
+    const hm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    const data = [
+      { label: 'Ven. 4 déc.', det: '09:02 → ?', arr: 542, dep: null },
+      { label: 'Lun. 7 déc.', det: '08:58 → 16:33', arr: 538, dep: 993 },
+      { label: 'Jeu. 3 déc.', det: '13:01 → 20:04', arr: 781, dep: 1204 }
+    ];
+    const c = data[s.sel];
+    const labels = c.dep ? ['Mauvaise heure', 'Sortie non détectée', 'Oubli de badge', 'Autre'] : ['Sortie non détectée', 'Oubli de badge', 'Mauvaise heure', 'Autre'];
+    const worked = Math.max(0, s.dep - c.arr - 30);
+    return {
+      days: data.map((d, i) => ({ label: d.label, det: d.det, on: i === s.sel, chip: d.dep ? 'OK' : 'À corriger', chipBg: d.dep ? '#BFEFD9' : '#FFDCD7', bg: i === s.sel ? '#384AFF' : '#fff', fg: i === s.sel ? '#fff' : '#1C1D4F', pick: () => this.setState({ sel: i, dep: d.dep || 17 * 60, reason: 0, sent: false }) })),
+      info: c.dep ? 'Arrivée ' + hm(c.arr) + ' · départ ' + hm(c.dep) : 'Arrivée ' + hm(c.arr) + ' détectée · départ non enregistré',
+      reasons: labels.map((l, i) => ({ label: l, on: i === s.reason, bg: i === s.reason ? '#1C1D4F' : '#fff', fg: i === s.reason ? '#fff' : '#1C1D4F', bd: i === s.reason ? '#1C1D4F' : '#E1E2F2', pick: () => this.setState({ reason: i, sent: false }) })),
+      timeLabel: hm(s.dep),
+      total: Math.floor(worked / 60) + ' h ' + String(worked % 60).padStart(2, '0'),
+      minus: () => this.setState({ dep: s.dep - 5, sent: false }), plus: () => this.setState({ dep: s.dep + 5, sent: false }),
+      btnLabel: s.sent ? 'Envoyé à Marc D. ✓' : 'Envoyer à Marc D.', btnBg: s.sent ? '#0B6B47' : '#384AFF',
+      send: () => this.setState({ sent: true })
+    };
+  }
+}
+return Component;
+})();
+(function () {
+  const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  const stage = document.getElementById('stage');
+  const DARK = { AppConnexion: 1, AppPause: 1 };
+  let inst = {}, current = null;
+  function get(path, scope) {
+    path = String(path || '').trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+    const parts = path.split('.');
+    let v = scope[parts[0]];
+    for (let i = 1; i < parts.length; i++) { if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  function whole(str) { const m = String(str || '').match(/^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/); return m ? m[1] : null; }
+  function interp(str, scope) { return str.replace(HOLE, (m, p) => { const v = get(p, scope); return v == null ? '' : String(v); }); }
+  function proc(parent, scope) {
+    let child = parent.firstChild;
+    while (child) {
+      const next = child.nextSibling;
+      if (child.nodeType === 3) {
+        if (child.nodeValue.indexOf('{{') !== -1) child.nodeValue = interp(child.nodeValue, scope);
+      } else if (child.nodeType === 1) {
+        const tag = child.tagName.toLowerCase();
+        if (tag === 'sc-for') {
+          const list = get(whole(child.getAttribute('list')), scope) || [];
+          const as = child.getAttribute('as') || 'item';
+          const frag = document.createDocumentFragment();
+          list.forEach((it, i) => {
+            const box = document.createElement('div');
+            child.childNodes.forEach((n) => box.appendChild(n.cloneNode(true)));
+            const sub = Object.create(scope); sub[as] = it; sub.$index = i;
+            proc(box, sub);
+            while (box.firstChild) frag.appendChild(box.firstChild);
+          });
+          parent.replaceChild(frag, child);
+        } else if (tag === 'sc-if') {
+          if (get(whole(child.getAttribute('value')), scope)) {
+            proc(child, scope);
+            const frag = document.createDocumentFragment();
+            while (child.firstChild) frag.appendChild(child.firstChild);
+            parent.replaceChild(frag, child);
+          } else parent.removeChild(child);
+        } else {
+          Array.from(child.attributes).forEach((a) => {
+            if (a.value.indexOf('{{') === -1) return;
+            if (a.name.indexOf('on') === 0) {
+              child.removeAttribute(a.name);
+              const fn = get(whole(a.value), scope);
+              if (typeof fn === 'function') child.addEventListener(a.name.slice(2), fn);
+            } else child.setAttribute(a.name, interp(a.value, scope));
+          });
+          proc(child, scope);
+        }
+      }
+      child = next;
+    }
+  }
+  function render(keep) {
+    const c = inst[current];
+    const scrolls = keep ? Array.from(stage.querySelectorAll('.ap-scroll')).map((e) => e.scrollTop) : [];
+    const fields = {};
+    let focusName = null;
+    if (keep) {
+      stage.querySelectorAll('[name]').forEach((e) => { fields[e.name] = e.value; });
+      if (document.activeElement && stage.contains(document.activeElement)) focusName = document.activeElement.name || null;
+    }
+    const box = document.createElement('div');
+    box.appendChild(document.getElementById('tpl-' + current).content.cloneNode(true));
+    proc(box, c.renderVals() || {});
+    stage.dataset.scr = current;
+    stage.replaceChildren(...box.childNodes);
+    if (keep) {
+      stage.querySelectorAll('.ap-scroll').forEach((e, i) => { if (scrolls[i]) e.scrollTop = scrolls[i]; });
+      stage.querySelectorAll('[name]').forEach((e) => { if (fields[e.name] !== undefined) e.value = fields[e.name]; });
+      if (focusName) { const f = stage.querySelector('[name="' + focusName + '"]'); if (f) f.focus(); }
+    }
+  }
+  function theme(name) {
+    const m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', DARK[name] ? '#1C1D4F' : '#F3F3FB');
+    document.body.style.background = window.matchMedia('(min-width:640px) and (min-height:760px)').matches ? '' : (DARK[name] ? '#1C1D4F' : '#F3F3FB');
+  }
+  function show(name, how) {
+    if (!SCREENS[name]) return;
+    if (name === 'AppConnexion') { inst = {}; }
+    if (!inst[name]) { inst[name] = new SCREENS[name]({}); inst[name].__r = () => { if (current === name) render(true); }; }
+    const fresh = !inst[name].__mounted;
+    const from = current;
+    current = name;
+    render(false);
+    theme(name);
+    if (fresh) { inst[name].__mounted = true; if (inst[name].componentDidMount) inst[name].componentDidMount(); }
+    try {
+      if (how === 'push') history[from === 'AppConnexion' || name === 'AppConnexion' ? 'replaceState' : 'pushState']({ s: name }, '', '#' + name);
+      else if (how === 'replace') history.replaceState({ s: name }, '', '#' + name);
+    } catch (e) {}
+  }
+  stage.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const h = a.getAttribute('href');
+    if (h === '#') { e.preventDefault(); return; }
+    const m = h.match(/^([A-Za-z0-9_-]+)\.dc\.html$/);
+    if (m) { e.preventDefault(); show(m[1], 'push'); }
+  });
+  window.addEventListener('popstate', (e) => {
+    const s = e.state && e.state.s;
+    if (current === 'AppConnexion') { show('AppConnexion', 'replace'); return; }
+    show(s && s !== 'AppConnexion' ? s : 'AppAccueil', null);
+  });
+  show('AppConnexion', 'replace');
+  setTimeout(() => { const sp = document.getElementById('splash'); sp.classList.add('out'); setTimeout(() => sp.remove(), 500); }, 900);
+  try {
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && window.top === window.self) navigator.serviceWorker.register('sw.js').catch(() => {});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
